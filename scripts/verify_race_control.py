@@ -47,7 +47,7 @@ def main():
         checks.append({'check':'favorite_driver_laps_and_real_telemetry','passed':True})
         d.save_screenshot(str(screens/'race-control-desktop.png'))
         # A new independent window autoloads the same replay without the site navigation.
-        main=d.current_window_handle;d.find_element(By.ID,'popout').click();wait(lambda x:len(x.window_handles)==2)
+        d.execute_script('window.scrollTo(0,0)');main=d.current_window_handle;d.find_element(By.ID,'popout').click();wait(lambda x:len(x.window_handles)==2)
         child=next(h for h in d.window_handles if h!=main);d.switch_to.window(child)
         wait(lambda x:len(x.find_elements(By.CSS_SELECTOR,'.rc-tower tbody tr'))==22)
         assert not d.find_elements(By.CSS_SELECTOR,'nav.navbar')

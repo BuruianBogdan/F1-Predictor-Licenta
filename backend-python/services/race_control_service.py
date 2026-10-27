@@ -20,7 +20,9 @@ from data_sources.timing_contract import FeedHealth,TimingSettings,PatchLedger,d
 from services.race_control_checkpoint import TimingCheckpointStore
 from services.race_control_projection_service import RaceControlProjectionService
 from services.race_control_results import confirm_result
+from services.live_outcome_service import outcome_service
 from data_sources.race_control_sources import FastF1RaceControlArchive
+from data_sources.car_telemetry import SCHEMA_VERSION as CAR_SCHEMA,normalize_series,cached_series,cache_payload,frame_quality
 
 CODES={'Practice 1':'FP1','Practice 2':'FP2','Practice 3':'FP3','Sprint Qualifying':'SQ','Sprint Shootout':'SQ','Sprint':'SPRINT','Qualifying':'Q','Race':'R'}
 
@@ -97,6 +99,7 @@ class TimingTimeline:
                 else:sectors[str(r.get('sector'))]=flag
             elif flag and scope=='Track':
                 global_flag=flag
+                if flag in ('GREEN','CLEAR'):safety=None
                 if flag=='CHEQUERED':phase='FINISHING'
             if r.get('category')=='SafetyCar':
                 if 'DEPLOYED' in msg:safety='VSC' if 'VIRTUAL' in msg else 'SAFETY CAR'
@@ -281,7 +284,13 @@ class RaceControlService:
                 gps=[r for r in raw if r.get('session_name')=='Race' and parse_time(r['date_start']).date()==day.date()]
                 if len(gps)==1:rows=[r for r in raw if r.get('meeting_key')==gps[0]['meeting_key'] and r.get('session_name') in CODES and not r.get('is_cancelled')]
                 else:error='No verified OpenF1 meeting matches this race date.'
-            except Exception as exc:rows=cached['rows'] if cached else [];error=str(exc)
+            except Exception as exc:
+                rows=cached['rows'] if cached else [];error=str(exc)
+                if not rows:
+                    for item in self.replays(race_id)['sessions']:
+                        if not item['same_weekend']:continue
+                        with gzip.open(self.path(item['session_key']),'rt') as saved:rows.append(json.load(saved)['meta'])
+                    if rows:error='Using verified local archive metadata; schedule source unavailable. '+error
             self.catalogs[race_id]={'rows':rows,'checked':time.monotonic(),'error':error}
         else:error='Position and timing coverage starts in 2023.'
         sessions=[]
@@ -301,11 +310,47 @@ class RaceControlService:
         if item is None:raise ValueError('This timing session does not belong to the selected race')
         return item
 
+    def replays(self,race_id,return_race=None,return_session=None):
+        """Only list complete, scoped archives we have actually verified locally.
+
+        A schedule timestamp alone is not evidence that an archive is published.
+        No archive download or unbounded per-weekend HTTP fan-out occurs here.
+        """
+        race,_=self.race_info(race_id);now=utcnow().timestamp();entries=[]
+        with SessionLocal() as db:races=[r.to_dict() for r in db.query(Race).filter(Race.season_year>=2023).all()]
+        for file in sorted(self.cache_dir.glob('*-v1.json.gz'),key=lambda f:f.stat().st_mtime,reverse=True)[:128]:
+            try:
+                with gzip.open(file,'rt') as stream:data=json.load(stream)
+                meta=data['meta'];key=meta['session_key']
+                if file.name!=f'{key}-v1.json.gz' or not self.covered(data) or not data.get('drivers') or not data.get('events',{}).get('laps'):continue
+                ended=stamp(meta.get('timeline_end') or meta['date_end'])
+                if ended is None or ended+1800>now:continue
+                day=parse_time(meta['date_start']).date();matches=[r for r in races if day<=parse_time(r['date']+'T00:00:00+00:00').date()<=day+timedelta(days=3)]
+                if len(matches)!=1:continue
+                owner=matches[0]
+                entries.append({'race_id':owner['race_id'],'race_name':owner['race_name'],'season':owner['season_year'],
+                    'session_key':key,'session_name':meta['session_name'],'code':CODES[meta['session_name']],
+                    'date_start':meta['date_start'],'completed_at':utc_iso(ended),'availability':'VERIFIED_LOCAL_ARCHIVE',
+                    'provider':data.get('historical_provider','openf1_historical'),'drivers':len(data['drivers']),
+                    'position_drivers':sum(bool(v) for v in data.get('locations',{}).values()),'same_weekend':owner['race_id']==race_id})
+            except (OSError,ValueError,KeyError,TypeError):continue
+        entries.sort(key=lambda r:(not r['same_weekend'],-stamp(r['date_start'])))
+        back=None
+        if return_race is not None and return_session is not None:
+            try:
+                live=self.session(return_race,return_session)
+                if live['live_allowed']:back={'race_id':return_race,'session_key':return_session,'code':live['code'],'label':live['session_name']}
+            except (ValueError,KeyError):pass
+        return {'race_id':race_id,'race_name':race['race_name'],'sessions':entries,'return_live':back,
+            'calendar_url':'/races','note':'Only verified complete local archives are listed. Other sessions can be selected and loaded from Calendar; a past schedule alone does not establish archive availability.'}
+
     def path(self,key):return self.cache_dir/f'{int(key)}-v1.json.gz'
 
     def load(self,key):
         if key not in self.datasets and self.path(key).exists():
-            with gzip.open(self.path(key),'rt') as f:self.datasets[key]=json.load(f)
+            with gzip.open(self.path(key),'rt') as f:loaded=json.load(f)
+            if loaded.get('meta',{}).get('session_key')!=key:raise ValueError('Archive session identity does not match its cache key')
+            self.datasets[key]=loaded
             # Keep a handful of complete sessions resident; files remain available.
             while len(self.datasets)>4:
                 oldest=next(iter(self.datasets))
@@ -318,6 +363,19 @@ class RaceControlService:
             data['drivers']=self.enrich_drivers(data['drivers']);data['_media_checked']=True
         if data and data.get('complete_archive') and not data.get('_extent_checked'):
             time_extent(data);data['_extent_checked']=True
+        if data and not data.get('_positions_checked'):
+            from data_sources.car_telemetry import bounds
+            lower,upper=bounds(data['meta']);roster={str(d['driver_number']) for d in data['drivers']}
+            data['locations']={str(n):sorted({p[0]:p for p in series if isinstance(p,list) and len(p)==3 and all(finite(v) and not isinstance(v,bool) for v in p) and (lower is None or p[0]>=lower) and (upper is None or p[0]<=upper)}.values(),key=lambda p:p[0]) for n,series in data['locations'].items() if str(n) in roster}
+            data['_positions_checked']=True
+        if data and not data.get('_car_checked'):
+            provider=data.get('historical_provider','openf1_historical');quality=data.setdefault('telemetry_quality',{})
+            roster={str(d['driver_number']) for d in data['drivers']}
+            for n,points in list(data['telemetry'].items()):
+                if str(n) not in roster:data['telemetry'].pop(n,None);continue
+                values,q=cached_series(cache_payload(points,quality[str(n)]),data['meta'],int(n),provider) if data.get('telemetry_schema_version')==CAR_SCHEMA and str(n) in quality else normalize_series(points,data['meta'],int(n),provider)
+                quality[str(n)]=q;data['telemetry'][str(n)]=values
+            data['telemetry_schema_version']=CAR_SCHEMA;data['_car_checked']=True
         return data
 
     def covered(self,data):
@@ -490,12 +548,8 @@ class RaceControlService:
                             if not str(n).isdigit() or int(n) not in roster or not isinstance(car,dict):continue
                             c=car.get('Channels',{})
                             if not isinstance(c,dict):continue
-                            values={field:numeric(c.get(channel),lo,hi) for field,channel,lo,hi in [('rpm','0',0,20000),('speed','2',0,450),('n_gear','3',0,8),('throttle','4',0,100),('brake','5',0,100),('drs','45',0,14)]}
-                            if isinstance(c.get('5'),bool):values['brake']=100. if c['5'] else 0.
-                            for field in ('n_gear','drs'):
-                                if values[field] is not None and not values[field].is_integer():values[field]=None
-                            if not any(v is not None for v in values.values()):continue
-                            self.ingest(key,'car_data',{'driver_number':int(n),'date':utc_iso(t),**values});latest=max(latest or t,t);valid+=1
+                            values={field:c.get(channel) for field,channel in [('rpm','0'),('speed','2'),('n_gear','3'),('throttle','4'),('brake','5'),('drs','45')]}
+                            if self.ingest(key,'car_data',{'driver_number':int(n),'date':utc_iso(t),**values}):latest=max(latest or t,t);valid+=1
                 health.observe(topic,latest,now,valid=bool(valid));self.checkpoint(key)
                 return
             old=data['public_state'].get(topic,{})
@@ -671,8 +725,17 @@ class RaceControlService:
                 points[:]=points[-self.settings.max_position_samples:]
                 if not data['track'] and len(points)%150==0:data['track']=make_track(data)
             elif endpoint=='car_data':
-                n=str(row.get('driver_number'));points=data['telemetry'].setdefault(n,[]);t=stamp(row.get('date'))
-                if t and (not points or t-points[-1][0]>=.45):points.append([t,row.get('speed'),row.get('n_gear'),row.get('throttle'),row.get('brake'),row.get('drs'),row.get('rpm')]);points[:]=points[-self.settings.max_car_samples:]
+                n=str(row.get('driver_number'));points=data['telemetry'].setdefault(n,[])
+                values,quality=normalize_series([row],data['meta'],int(n),'public_signalr',live=True,now=utcnow().timestamp())
+                if not values:return False
+                if points and values[0][0]-points[-1][0]<.45:return False
+                points.append(values[0]);points[:]=points[-self.settings.max_car_samples:]
+                old=data.setdefault('telemetry_quality',{}).setdefault(n,quality)
+                if old is not quality:
+                    old['invalid_samples']=(old.get('invalid_samples',[])+quality['invalid_samples'])[-self.settings.max_car_samples:]
+                    for field,count in quality['invalid_counts'].items():old['invalid_counts'][field]=old['invalid_counts'].get(field,0)+count
+                data['telemetry_schema_version']=CAR_SCHEMA
+                return True
             else:
                 rows=data['events'].setdefault(endpoint,[])
                 if endpoint=='laps':rows[:]=[r for r in rows if (r.get('driver_number'),r.get('lap_number'))!=(row.get('driver_number'),row.get('lap_number'))]
@@ -693,21 +756,38 @@ class RaceControlService:
 
     def telemetry(self,data,number):
         key=data['meta']['session_key'];job_key=(key,number)
-        if str(number) in data['telemetry'] or self.telemetry_jobs.get(job_key)=='LOADING' or time.monotonic()<self.telemetry_retry.get(job_key,0):return
-        self.telemetry_jobs[job_key]='LOADING'
+        quality=data.get('telemetry_quality',{}).get(str(number),{})
+        with self.lock:
+            if str(number) in data['telemetry'] and not quality.get('requires_rpm_refresh') or self.telemetry_jobs.get(job_key)=='LOADING' or time.monotonic()<self.telemetry_retry.get(job_key,0):return
+            self.telemetry_jobs[job_key]='LOADING'
         def work():
             try:
                 file=self.cache_dir/f'{key}-car-{number}.json.gz'
+                provider='openf1_historical';values=[];quality={};payload=None
                 if file.exists():
-                    with gzip.open(file,'rt') as f:values=json.load(f)
-                else:
-                    raw=self.provider.fetch('car_data',{'session_key':key,'driver_number':number});values=[];last=-1e20
-                    for r in sorted_rows(raw):
-                        t=stamp(r.get('date'))
-                        if t and t-last>=.45:values.append([t,r.get('speed'),r.get('n_gear'),r.get('throttle'),r.get('brake'),r.get('drs'),r.get('rpm')]);last=t
-                    self.cache_dir.mkdir(parents=True,exist_ok=True)
-                    with gzip.open(file,'wt') as f:json.dump(values,f,separators=(',',':'))
-                with self.lock:data['telemetry'][str(number)]=values
+                    try:
+                        with gzip.open(file,'rt') as f:payload=json.load(f)
+                        values,quality=cached_series(payload,data['meta'],number,provider)
+                    except (OSError,ValueError,TypeError,KeyError):payload=None
+                    if values:
+                        with self.lock:data['telemetry'][str(number)]=values;data.setdefault('telemetry_quality',{})[str(number)]=quality
+                if payload is None or not values or quality.get('requires_rpm_refresh'):
+                    lower=data['meta'].get('timeline_start') or data['meta']['date_start'];upper=data['meta'].get('timeline_end') or data['meta']['date_end']
+                    try:
+                        raw=self.provider.fetch('car_data',{'session_key':key,'driver_number':number,'date>':lower,'date<':iso(parse_time(upper)+timedelta(minutes=5))})
+                        values,quality=normalize_series(raw,data['meta'],number,provider)
+                    except Exception:
+                        if not values:raise
+                        quality['refresh_error']='Legacy RPM refresh unavailable; validated existing channels retained.'
+                        self.telemetry_retry[job_key]=time.monotonic()+60
+                self.cache_dir.mkdir(parents=True,exist_ok=True)
+                if file.exists() and isinstance(payload,list):
+                    backup=file.with_name(file.name+'.legacy')
+                    if not backup.exists():backup.write_bytes(file.read_bytes())
+                temporary=file.with_name(file.name+f'.{os.getpid()}.{threading.get_ident()}.tmp')
+                with gzip.open(temporary,'wt') as f:json.dump(cache_payload(values,quality),f,separators=(',',':'),allow_nan=False)
+                os.replace(temporary,file)
+                with self.lock:data['telemetry'][str(number)]=values;data.setdefault('telemetry_quality',{})[str(number)]=quality;data['telemetry_schema_version']=CAR_SCHEMA
                 self.telemetry_jobs[job_key]='READY'
             except Exception:
                 self.telemetry_jobs[job_key]='ERROR';self.telemetry_retry[job_key]=time.monotonic()+60
@@ -731,6 +811,7 @@ class RaceControlService:
         elif not number:number=data['drivers'][0]['driver_number']
         if number is not None and number not in {d['driver_number'] for d in data['drivers']}:raise ValueError('Unknown driver for this session')
         if mode=='REPLAY' and number is not None:self.telemetry(data,number)
+        context=outcome_service.context(race_id,meta);hazard=outcome_service.hazard(context.get('season'))
         with self.lock:
             frame=TimingTimeline.frame(data,at,number)
             if mode=='LIVE':frame=self.public_frame(data,frame,number)
@@ -749,10 +830,12 @@ class RaceControlService:
             frame['meta']=meta
             frame['result_confirmation']=confirm_result(race_id,frame,mode)
             frame['scheduled_laps']=data.get('public_state',{}).get('LapCount',{}).get('TotalLaps')
-            frame=RaceStrategyService().enrich(frame,data,meta.get('circuit_length_km') or 5.)
+            frame=RaceStrategyService().enrich(frame,data,meta.get('circuit_length_km') or 5.,keep_internal=True)
             locations={n:series_window(points,frame['at']-8,frame['at']+window if mode=='REPLAY' else frame['at']) for n,points in data['locations'].items()}
             if mode=='LIVE':locations={n:[p for p in points if p[0]<=frame['at']] for n,points in locations.items()}
             frame.update(meta={**data['meta'],'circuit_length_km':meta.get('circuit_length_km')},mode=mode,track=data['track'],position_window_s=window,locations=locations,telemetry=[p for p in series_window(data['telemetry'].get(str(number),[]),frame['at']-60,frame['at']) if p[0]<=frame['at']],telemetry_status='READY' if str(number) in data['telemetry'] else 'UNAVAILABLE' if mode=='LIVE' or self.telemetry_jobs.get((key,number))=='ERROR' else 'LOADING',downloaded_at=data['downloaded_at'])
+            frame['telemetry_context']=frame_quality(data,number,frame['at'],frame['telemetry'],frame['telemetry_status'])
+            frame['telemetry_context']['loading']=self.telemetry_jobs.get((key,number))=='LOADING'
             if mode=='LIVE':
                 health=frame['diagnostics'];frame['connection']={'status':health['state'],'error':health['error'],'last_message':self.live[key].get('last_message')}
                 if health['state']!='LIVE' and frame['racing'] and frame['phase']!='FINISHED':
@@ -761,7 +844,13 @@ class RaceControlService:
             frame['championship_projection']=self.championship_projection(race_id,key,frame=frame,scoring=projection_scoring)
             if mode=='LIVE' and frame['connection']['status']!='LIVE' and frame['championship_projection'].get('drivers'):
                 frame['championship_projection'].update(status='STALE_INPUTS',note='Last-known order only; fresh live timing is not available. This projection is not current.')
-            frame.pop('laps_for_projection',None)
+            outcome_error=False
+            try:outcome_snapshot=outcome_service.builder.build(frame,data,race_id,context,hazard)
+            except (ValueError,TypeError,KeyError,OverflowError):
+                outcome_error=True;outcome_snapshot={'at':frame['at'],'mode':mode,'session_key':key,'rows':frame['rows']}
+            for internal in ('laps_for_projection','_laps_by','_controls','_pits_by'):frame.pop(internal,None)
+        # Monte Carlo never runs under the feed lock or in the HTTP request.
+        frame['outcome_probabilities']=outcome_service.engine.unavailable(outcome_snapshot,'ERROR','Outcome inputs are invalid; timing remains available.') if outcome_error else outcome_service.request(outcome_snapshot)
         return frame
 
 atexit.register(RaceControlService.shutdown)

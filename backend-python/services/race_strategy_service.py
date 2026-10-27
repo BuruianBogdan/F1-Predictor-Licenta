@@ -58,7 +58,9 @@ class RaceStrategyService:
             if r.get('scope')=='Sector':
                 if flag in ('CLEAR','GREEN'):sectors.pop(r.get('sector'),None)
                 elif flag:sectors[r.get('sector')]=flag
-            elif r.get('scope')=='Track' and flag:global_flag=flag
+            elif r.get('scope')=='Track' and flag:
+                global_flag=flag
+                if flag in ('GREEN','CLEAR'):safety=None
             if r.get('category')=='SafetyCar':
                 if 'DEPLOYED' in text:safety='VSC' if 'VIRTUAL' in text else 'SC'
                 if 'ENDED' in text or 'IN PIT LANE' in text:safety=None
@@ -194,7 +196,7 @@ class RaceStrategyService:
             battle={'ahead_code':ahead['row']['code'],'gap_s':round(relative,3) if relative is not None else None,'estimated_gain_s_per_lap':round(gain,3),'catch_laps':round(relative/gain,1) if relative is not None and relative>0 and gain>.05 else None,'note':'Pace comparison only; traffic, defence and pit timing can change the outcome.'}
         return {'status':'ESTIMATE','model_version':self.version,'experimental':True,'feature_cutoff':frame['at'],'simulations':draws,'remaining_laps':remaining,'total_laps':total,'total_laps_source':total_source,'green_pit_loss_s':round(green_loss,1),'current_pit_loss_s':round(pit_loss,1),'pit_loss_source':loss_source,'neutralisation_factor':mult,'predictions':predictions,'coverage':{'drivers_modelled':len(projections),'active_drivers':len(active),'observed_tyre_ages':len(known_ages)},'battle':battle,'note':'Experimental forecast from current gaps, observed clean pace, tyre age and estimated future stops. Not a calibrated win-probability model.','assumptions':['Tyre wear is a set-level model index, not a sensor reading.','Local yellow assumes only 10% pit-loss reduction; SC / VSC use separate factors.','Future stops, fuel, traffic, new accidents and restart timing are uncertain.','Missing tyre age uses the field median (15 laps when none are known), with wider uncertainty; it is not treated as a fresh set.','No future laps, final results or future actual pit durations enter the estimate.']}
 
-    def enrich(self,frame,data,length=5.):
+    def enrich(self,frame,data,length=5.,keep_internal=False):
         controls=[r for r in frame.get('_controls',[]) if r.get('date') and stamp(r['date'])<=frame['at']];frame['_controls']=controls;self.build_flags(controls)
         for row in frame['rows']:
             row['condition']=self.incident_state(controls,row['driver_number']);row['tyre_estimate']=self.tyre_estimate(frame,row,length)
@@ -208,5 +210,6 @@ class RaceStrategyService:
                 'channel_capabilities':observed.get('capabilities',{}),'missing_fields_by_driver':{str(r['driver_number']):[k for k in ('gap','compound','tyre_age') if r.get(k) is None] for r in frame['rows']},
                 'source_publication_latency_verified':False,'calibrated_live_model':False}
             frame['race_forecast']['coverage']['observed_clean_pace']=sum(r['tyre_estimate']['recent_pace_s'] is not None for r in frame['rows'])
-        for key in ('_laps_by','_controls','_pits_by'):frame.pop(key,None)
+        if not keep_internal:
+            for key in ('_laps_by','_controls','_pits_by'):frame.pop(key,None)
         return frame

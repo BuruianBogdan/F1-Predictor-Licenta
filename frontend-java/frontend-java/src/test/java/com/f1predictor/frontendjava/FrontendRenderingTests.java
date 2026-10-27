@@ -143,6 +143,17 @@ class FrontendRenderingTests {
             .andExpect(content().string(containsString("Timing tower")))
             .andExpect(content().string(containsString("favorite-driver")));
     }
+    @Test void raceOutcomeBoardPrecedesTrackAndUsesSameOriginFrame() throws Exception {
+        mvc.perform(get("/race-control/999").param("standalone","true")).andExpect(status().isOk())
+            .andExpect(xpath("//section[@id='race-outcomes']").exists())
+            .andExpect(xpath("//select[@id='outcome-sort']").exists())
+            .andExpect(content().string(containsString("Experimental probabilities derived from available timing")))
+            .andExpect(content().string(containsString("race-control-outcomes")));
+        when(api.getMap("/race-control/999/700/frame?mode=REPLAY&at=100.0&scoring=FULL_DISTANCE&window=30"))
+            .thenReturn(map("outcome_probabilities",map("status","COMPUTING","model_version","race-outcome-v1")));
+        mvc.perform(get("/race-control/api/999/700/frame").param("at","100"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.outcome_probabilities.status").value("COMPUTING"));
+    }
     @Test void diagnosticsAndProjectionStayInExistingViewer() throws Exception {
         mvc.perform(get("/race-control/999").param("standalone","true")).andExpect(status().isOk())
             .andExpect(xpath("//dialog[@id='feed-diagnostics']").exists())
@@ -179,7 +190,7 @@ class FrontendRenderingTests {
 
     @Test void raceControlIncludesTyreEstimateIncidentAndStrategyPanels() throws Exception {
         mvc.perform(get("/race-control/999")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("One estimated index for the tyre set")))
+            .andExpect(content().string(containsString("SET-LEVEL ESTIMATE")))
             .andExpect(xpath("//svg[@id='health-car']").exists())
             .andExpect(xpath("//ol[@id='outlook-rows']").exists())
             .andExpect(xpath("//g[@id='car-labels']").exists())
@@ -189,6 +200,16 @@ class FrontendRenderingTests {
         when(api.getMap("/race-control/999/100/frame?mode=REPLAY&at=42.0&driver=63&scoring=FULL_DISTANCE&window=240")).thenReturn(Map.of("phase","BREAK"));
         mvc.perform(get("/race-control/api/999/100/frame").param("at","42").param("driver","63").param("window","9999"))
             .andExpect(status().isOk()).andExpect(jsonPath("$.phase").value("BREAK"));
+    }
+    @Test void replayChooserIsAlwaysPresentAndProxyPreservesValidatedOrigin() throws Exception {
+        mvc.perform(get("/race-control/999")).andExpect(status().isOk())
+            .andExpect(xpath("//button[@id='replay-open']").exists())
+            .andExpect(xpath("//dialog[@id='replay-dialog']").exists())
+            .andExpect(xpath("//button[@id='return-live']").exists())
+            .andExpect(content().string(containsString("Race outcome probabilities are available for Grand Prix and Sprint sessions")));
+        when(api.getMap("/race-control/999/replays?return_race=888&return_session=700")).thenReturn(Map.of("sessions",List.of(),"return_live",Map.of("race_id",888,"session_key",700)));
+        mvc.perform(get("/race-control/api/999/replays").param("return_race","888").param("return_session","700"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.return_live.session_key").value(700));
     }
     @Test void removedPagesReturnNotFoundAndToolsKeepsRefresh() throws Exception {
         mvc.perform(get("/live-timing")).andExpect(status().isNotFound());

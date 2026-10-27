@@ -1,0 +1,27 @@
+{
+  "verified_at": "2026-10-26T19:26:56.455630+00:00",
+  "checks": [
+    {
+      "check": "paused_async_loading_repolls_until_ready_and_same_timestamp_rpm_updates",
+      "status": "VERIFIED_INTEGRATION",
+      "scope": "explicit browser HTTP fixture"
+    },
+    {
+      "check": "invalid_104_pedals_and_gear_rejected_without_clipping_valid_channels",
+      "status": "VERIFIED_INTEGRATION",
+      "scope": "explicit browser HTTP fixture"
+    },
+    {
+      "check": "driver_switch_immediately_clears_old_values_before_delayed_response",
+      "status": "VERIFIED_INTEGRATION",
+      "scope": "explicit browser HTTP fixture"
+    },
+    {
+      "check": "timing_without_coordinates_has_explicit_map_unavailability",
+      "status": "VERIFIED_INTEGRATION",
+      "scope": "explicit browser HTTP fixture"
+    }
+  ],
+  "browser_errors": [],
+  "real_active_live_tested": false
+}

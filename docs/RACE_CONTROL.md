@@ -1,5 +1,9 @@
 # Race Control: free public timing and real session replay
 
+October 26 repair: use the top-right **REPLAY** button even from an upcoming or disconnected session. The chooser lists verified complete local archives, with the current weekend first; Calendar can load additional history. Replay opens paused in the same window. **Return to live** restores a still-eligible original session only after backend revalidation. See [navigation rules](RACE_CONTROL_REPLAY_NAVIGATION.md), [replay evidence](RACE_CONTROL_REPLAY_VALIDATION.md), [telemetry/caches](RACE_CONTROL_TELEMETRY_FIX.md), and [full repair report](RACE_CONTROL_REPAIR_REPORT.md).
+
+Readouts use the selected driver's last applicable UTC sample, preserve zero and reject invalid pedal values such as 104. Paused asynchronous loading continues until a result arrives. Map interpolation stops across large gaps; expired points become unavailable and replay samples are not labelled fresh live data. FP/Q/SQ retain timing/map/telemetry but display compact NOT_A_RACE guidance with Race/Sprint shortcuts. Tyre wear is prominently labelled as one set-level estimate.
+
 Open `/race-control`, or use **Live / replay timing** on the calendar / race center. Every race detail has a Race Control button. Pick FP1, FP2, FP3, Sprint Qualifying, Sprint, Qualifying or Grand Prix when those sessions exist in the real schedule. Coverage of the OpenF1 archive starts in 2023.
 
 ## What is available without payment
@@ -77,3 +81,11 @@ Finalised + P1 is only provisional. Published Formula 1/Jolpica versioned classi
 The projection remains inside Race Control with driver/constructor switching, current team, official-before-session points, provisional points, total, position and movement. Missing historical publication evidence produces UNVERIFIED_BASELINE; a manual refresh records new observation versions but cannot retroactively create missing history. Tools Update all sessions is preserved. The removed OCR and separate platform pages remain absent.
 
 Reproduce new UI scenarios with `backend-python/.venv/bin/python scripts/verify_live_completion_browser.py`; they are VERIFIED_FIXTURE, not a real live-access claim.
+
+## Full-field outcome probability board
+
+Immediately after Weekend Session, **LIVE RACE PROBABILITIES** shows all entrants and experimental Win/Podium/classified Top10/Points probabilities, conditional expected finish and a same-session Win trend. Click a driver to use existing selection; sort by any market/current position, filter to the selected driver, or expand mobile metrics. Modern Sprint points apply to Top8, distinct from Top10.
+
+The same frame carries `outcome_probabilities`; there is no additional periodic API poll. A bounded worker computes outside the feed lock. Replay seek/session change clears old values immediately; paused COMPUTING continues polling until the worker result arrives. Missing inputs retain the roster with null markets. Stale data is labelled, and only complete verified published results become FINAL_RESULT. Source geometry/telemetry is untouched.
+
+See [model](LIVE_OUTCOME_MODEL.md), [UI](LIVE_OUTCOME_UI.md), [historical evaluation](LIVE_OUTCOME_EVALUATION.md) and [current acceptance report](LIVE_OUTCOME_COMPLETION_REPORT.md). TRACK CLEAR now ends stale SC/VSC state in the common historical flag parser, enabling clean post-neutralisation laps. Real active-session acceptance remains PENDING_LIVE_SESSION.

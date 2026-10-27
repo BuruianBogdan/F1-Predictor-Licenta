@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-10-14T16:34:31.271011+00:00",
+  "verified_at": "2026-10-26T19:18:09.504756+00:00",
   "source": "actual archived Singapore SQ and delayed Malaysian GP sessions",
   "checks": [
     {
@@ -9,7 +9,7 @@
     },
     {
       "check": "30x_replay_clock_and_position_buffer_remain_continuous",
-      "moving_updates": 393,
+      "moving_updates": 399,
       "passed": true
     },
     {

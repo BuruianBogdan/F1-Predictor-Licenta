@@ -49,7 +49,7 @@ def main():
         from selenium import webdriver
         from selenium.webdriver.support.ui import WebDriverWait
         from selenium.webdriver.common.by import By
-        options=webdriver.ChromeOptions();options.add_argument('--headless=new');options.add_argument('--window-size=1500,1100')
+        options=webdriver.ChromeOptions();options.page_load_strategy='eager';options.add_argument('--headless=new');options.add_argument('--window-size=1500,1100')
         browser=webdriver.Chrome(options=options)
         try:
             _,circuit=service.race_info(rid);catalog={'race':service.race_info(rid)[0],'circuit':circuit,'sessions':[meta],'live_configured':False}

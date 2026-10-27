@@ -9,6 +9,7 @@ from typing import Protocol
 from data_sources.fastf1_provider import FastF1Provider
 from data_sources.base_provider import ProviderError
 from data_sources.timing_contract import utc_stamp,utc_iso,numeric
+from data_sources.car_telemetry import normalize_series,SCHEMA_VERSION
 
 
 class HistoricalProvider(Protocol):
@@ -106,16 +107,21 @@ class FastF1RaceControlArchive:
                 date=absolute(r['Date']);t=utc_stamp(date);x=numeric(r.get('X'),-1e7,1e7);y=numeric(r.get('Y'),-1e7,1e7)
                 if t and t-last>=.45 and x is not None and y is not None and (x or y):points.append([t,x,y]);last=t
             locations[str(n)]=points
+        telemetry_quality={}
         for n,values in selected.car_data.items():
             if str(n) not in valid_numbers:continue
             points=[];last=0
             for _,r in values.iterrows():
                 t=utc_stamp(absolute(r['Date']))
                 if t and t-last>=.45:
-                    points.append([t,numeric(r.get('Speed'),0,450),numeric(r.get('nGear'),0,8),numeric(r.get('Throttle'),0,100),
-                                   100. if not pd.isna(r.get('Brake')) and bool(r.get('Brake')) else 0. if not pd.isna(r.get('Brake')) else None,numeric(r.get('DRS'),0,14),numeric(r.get('RPM'),0,20000)]);last=t
-            telemetry[str(n)]=points
+                    points.append([t,r.get('Speed'),r.get('nGear'),r.get('Throttle'),r.get('Brake'),r.get('DRS'),r.get('RPM')]);last=t
+            # Include delayed-session telemetry; the actual ending status may
+            # extend beyond the originally scheduled end.
+            ends=[utc_stamp(r['date']) for r in events['race_control'] if 'SESSION FINISHED' in r.get('message','') or 'SESSION ENDED' in r.get('message','')]
+            scope={**meta,'timeline_end':utc_iso(max([utc_stamp(meta['date_end']),*ends]))}
+            telemetry[str(n)],telemetry_quality[str(n)]=normalize_series(points,scope,int(n),'fastf1_historical')
         for rows in events.values():rows.sort(key=lambda r:utc_stamp(r.get('date') or r.get('date_start')) or 0)
         return {'meta':meta,'drivers':drivers,'events':events,'locations':locations,'telemetry':telemetry,'track':None,
                 'downloaded_at':utc_iso(pd.Timestamp.now(tz='UTC').timestamp()),'complete_archive':True,
-                'historical_provider':'fastf1_historical','source':'FastF1 measured historical session'}
+                'historical_provider':'fastf1_historical','source':'FastF1 measured historical session',
+                'telemetry_schema_version':SCHEMA_VERSION,'telemetry_quality':telemetry_quality}

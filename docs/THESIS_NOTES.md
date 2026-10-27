@@ -46,3 +46,11 @@ Scenariile actuale sunt analize de sensibilitate, nu estimări cauzale. Simulare
 # Integrarea verificabilă a datelor Race Control
 
 Contribuția incrementală separă identitatea sesiunii, timestamp-ul observației și recepția, gestionează actualizări sparse și canale lipsă, limitează memoria/reîncercările și recuperează checkpoint-uri numai ca STALE. Nu confundați un snapshot recepționat după sesiune cu acces live GPS validat. Arhivele pot include corecții retrospective. Modelul experimental păstrat are acum un benchmark mic la cinci cutoff-uri, care nu arată superioritate față de lider. [Raportul complet](LIVE_INTEGRATION_REPORT.md) răspunde celor 30 de întrebări și leagă dovezile/sursele/licențele.
+
+## Distribuția comună a rezultatelor în timpul cursei
+
+Upgrade-ul `race-outcome-v1` simulează întregul pluton, păstrând stările activ/abandon/DNS/DSQ și clasificarea după distanța parcursă. Din aceeași ordine simulată se derivă Win, Podium, Top10 clasificat și Points; Sprint Top8 nu este confundat cu Top10. Ritmul recent, degradarea și opririle folosesc observații limitate temporal, iar abandonul viitor folosește un hazard empiric comun, estimat pe expunerea din 2019–2023. Modelul refuză procente când lipsesc intrări critice și păstrează piloții vizibili.
+
+Evaluarea include 11 sesiuni 2024/2026, cinci momente pe cursă, 49/55 estimări. Pe momentele comune cu liderul curent, Top1 este 59,2% față de 71,4%; complexitatea simulării nu garantează îmbunătățirea alegerii câștigătorului. Top10 și Points au Brier descriptiv mai bun decât ordinea curentă pe aceleași etichete. Se raportează separat calibrarea, acoperirea, scorurile proprii și zgomotul Monte Carlo. Nu s-au optimizat hiperparametri pe test și nu s-a aplicat calibrare pe același set.
+
+Timestampurile evenimentelor exclud viitorul din features, dar arhivele pot conține corecții ulterioare și nu reconstruiesc întârzierea publicării inițiale. Calibrarea rămâne NOT_VALIDATED, iar observarea unei sesiuni reale active este PENDING_LIVE_SESSION. [Metodologia](LIVE_OUTCOME_MODEL.md), [evaluarea cu diagrame](LIVE_OUTCOME_EVALUATION.md) și [limitările](LIVE_OUTCOME_LIMITATIONS.md) explică delimitările și sursele.

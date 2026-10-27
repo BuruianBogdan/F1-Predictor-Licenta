@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-10-14T16:45:11.885005+00:00",
+  "verified_at": "2026-10-26T19:26:57.566781+00:00",
   "checks": [
     {
       "check": "provisional_drivers_constructors_and_unknown_stopped_now_eligibility",
@@ -42,9 +42,9 @@
   "browser_errors": [],
   "performance": {
     "http_frames": 20,
-    "http_frame_ms_p50": 46.35477099509444,
-    "http_frame_ms_p95": 55.59437500778586,
-    "payload_bytes_p50": 113114.0
+    "http_frame_ms_p50": 55.906312500155764,
+    "http_frame_ms_p95": 117.41958299899125,
+    "payload_bytes_p50": 150960.0
   },
   "live_session_tested": false
 }

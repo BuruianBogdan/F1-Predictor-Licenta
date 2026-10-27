@@ -1,0 +1,393 @@
+{
+  "verified_at": "2026-10-26T19:38:16.457986+00:00",
+  "repository": {
+    "branch": "codex/live-outcome-probabilities",
+    "initial_head": "53f611ec9f0817931eba713b22724fb8f8e5dd71",
+    "final_head": "53f611ec9f0817931eba713b22724fb8f8e5dd71",
+    "initial_dirty_paths": 61,
+    "missing_initial_paths": [],
+    "preserved_engine_and_tests_sha256": {
+      "backend-python/services/live_outcome_features.py": true,
+      "backend-python/services/live_outcome_service.py": true,
+      "backend-python/services/live_outcome_simulation.py": true,
+      "backend-python/tests/test_live_outcomes.py": true
+    },
+    "initial_snapshots_local_only": [
+      "/tmp/f1-repair-initial-files.json",
+      "/tmp/f1-repair-initial.patch"
+    ],
+    "remote_main_ref_checked_read_only": true,
+    "commits_created": 0,
+    "published": false,
+    "repair_modified_tracked_paths": [
+      "README.md",
+      "backend-python/api/race_control_routes.py",
+      "backend-python/data_sources/race_control_sources.py",
+      "backend-python/services/race_control_checkpoint.py",
+      "backend-python/services/race_control_service.py",
+      "docs/API.md",
+      "docs/FASTF1_ARCHIVE_VERIFICATION.json",
+      "docs/LIVE_BACKTEST_RESULTS.json",
+      "docs/LIVE_BROWSER_VERIFICATION.json",
+      "docs/LIVE_COMPLETION_BROWSER.json",
+      "docs/RACE_CONTROL.md",
+      "docs/RACE_CONTROL_VERIFICATION.json",
+      "docs/RACE_STRATEGY_VERIFICATION.json",
+      "docs/TESTING.md",
+      "docs/evaluation/LIVE_BACKTEST_RESULTS.json",
+      "docs/screenshots/fastf1-replay-verified.png",
+      "docs/screenshots/race-control-desktop.png",
+      "docs/screenshots/race-control-gp-start.png",
+      "docs/screenshots/race-control-mobile.png",
+      "docs/screenshots/race-control-session-leader.png",
+      "docs/screenshots/race-control-smooth-map.png",
+      "docs/screenshots/race-control-standalone.png",
+      "docs/screenshots/race-control-start.png",
+      "docs/screenshots/race-control-strategy-desktop.png",
+      "docs/screenshots/race-control-strategy-mobile.png",
+      "docs/screenshots/race-control-tyres-incident.png",
+      "docs/screenshots/timing-diagnostics-desktop.png",
+      "docs/screenshots/timing-diagnostics-mobile.png",
+      "docs/screenshots/timing-projection-desktop.png",
+      "frontend-java/frontend-java/src/main/java/com/f1predictor/frontendjava/controller/RaceControlController.java",
+      "frontend-java/frontend-java/src/main/resources/static/css/race-control.css",
+      "frontend-java/frontend-java/src/main/resources/static/js/race-control-engine.js",
+      "frontend-java/frontend-java/src/main/resources/static/js/race-control.js",
+      "frontend-java/frontend-java/src/main/resources/templates/race-control.html",
+      "frontend-java/frontend-java/src/test/java/com/f1predictor/frontendjava/FrontendRenderingTests.java",
+      "scripts/verify_fastf1_archive.py"
+    ],
+    "repair_created_paths": [
+      "backend-python/data_sources/car_telemetry.py",
+      "backend-python/tests/test_car_telemetry.py",
+      "backend-python/tests/test_replay_navigation.py",
+      "docs/RACE_CONTROL_OUTCOME_FIX.md",
+      "docs/RACE_CONTROL_REPAIR_AUDIT.md",
+      "docs/RACE_CONTROL_REPAIR_BROWSER.json",
+      "docs/RACE_CONTROL_REPAIR_LIMITATIONS.md",
+      "docs/RACE_CONTROL_REPAIR_REPORT.md",
+      "docs/RACE_CONTROL_REPAIR_VERIFICATION.json",
+      "docs/RACE_CONTROL_REPLAY_NAVIGATION.md",
+      "docs/RACE_CONTROL_REPLAY_NAVIGATION_VERIFICATION.json",
+      "docs/RACE_CONTROL_REPLAY_VALIDATION.md",
+      "docs/RACE_CONTROL_TELEMETRY_BROWSER.json",
+      "docs/RACE_CONTROL_TELEMETRY_FIX.md",
+      "docs/evaluation/RACE_CONTROL_RAW_ANOMALY.json",
+      "docs/screenshots/repair-q-desktop.png",
+      "docs/screenshots/repair-r-desktop.png",
+      "docs/screenshots/repair-replay-mobile.png",
+      "frontend-java/frontend-java/src/main/resources/static/js/race-control-replays.js",
+      "scripts/tests/race-control-repair.test.js",
+      "scripts/verify_race_control_repair.py",
+      "scripts/verify_replay_navigation.py",
+      "scripts/verify_telemetry_repair_browser.py"
+    ],
+    "prior_dirty_paths_updated_without_discarding_work": [
+      "README.md",
+      "backend-python/services/race_control_service.py",
+      "docs/API.md",
+      "docs/LIVE_BROWSER_VERIFICATION.json",
+      "docs/LIVE_COMPLETION_BROWSER.json",
+      "docs/LIVE_OUTCOME_API.md",
+      "docs/LIVE_OUTCOME_LIMITATIONS.md",
+      "docs/LIVE_OUTCOME_UI.md",
+      "docs/RACE_CONTROL.md",
+      "docs/RACE_CONTROL_VERIFICATION.json",
+      "docs/RACE_STRATEGY_VERIFICATION.json",
+      "docs/TESTING.md",
+      "docs/evaluation/LIVE_OUTCOME_BACKTEST.json",
+      "docs/evaluation/LIVE_OUTCOME_BROWSER.json",
+      "docs/evaluation/LIVE_OUTCOME_PERFORMANCE.json",
+      "docs/screenshots/live-outcomes-desktop.png",
+      "docs/screenshots/live-outcomes-mobile.png",
+      "docs/screenshots/race-control-desktop.png",
+      "docs/screenshots/race-control-gp-start.png",
+      "docs/screenshots/race-control-mobile.png",
+      "docs/screenshots/race-control-session-leader.png",
+      "docs/screenshots/race-control-smooth-map.png",
+      "docs/screenshots/race-control-standalone.png",
+      "docs/screenshots/race-control-start.png",
+      "docs/screenshots/race-control-strategy-desktop.png",
+      "docs/screenshots/race-control-strategy-mobile.png",
+      "docs/screenshots/race-control-tyres-incident.png",
+      "docs/screenshots/timing-diagnostics-desktop.png",
+      "docs/screenshots/timing-diagnostics-mobile.png",
+      "docs/screenshots/timing-projection-desktop.png",
+      "frontend-java/frontend-java/src/main/resources/static/css/race-control.css",
+      "frontend-java/frontend-java/src/main/resources/static/js/race-control-outcomes.js",
+      "frontend-java/frontend-java/src/main/resources/static/js/race-control.js",
+      "frontend-java/frontend-java/src/main/resources/templates/race-control.html",
+      "frontend-java/frontend-java/src/test/java/com/f1predictor/frontendjava/FrontendRenderingTests.java"
+    ],
+    "repair_updated_existing_untracked_paths": [
+      "docs/LIVE_OUTCOME_API.md",
+      "docs/LIVE_OUTCOME_LIMITATIONS.md",
+      "docs/LIVE_OUTCOME_UI.md",
+      "docs/evaluation/LIVE_OUTCOME_BACKTEST.json",
+      "docs/evaluation/LIVE_OUTCOME_BROWSER.json",
+      "docs/evaluation/LIVE_OUTCOME_PERFORMANCE.json",
+      "docs/screenshots/live-outcomes-desktop.png",
+      "docs/screenshots/live-outcomes-mobile.png",
+      "frontend-java/frontend-java/src/main/resources/static/js/race-control-outcomes.js"
+    ]
+  },
+  "status": [
+    "IMPLEMENTED",
+    "VERIFIED_UNIT_TEST",
+    "VERIFIED_INTEGRATION",
+    "VERIFIED_HISTORICAL",
+    "VERIFIED_BROWSER",
+    "PENDING_LIVE_SESSION"
+  ],
+  "baseline": {
+    "python_passed": 226,
+    "java_passed": 33,
+    "javascript_passed": 14
+  },
+  "final": {
+    "python_passed": 255,
+    "java_passed": 34,
+    "javascript_passed": 19,
+    "unresolved_test_failures": 0,
+    "real_active_upstream_live_tested": false
+  },
+  "commands": [
+    {
+      "command": "RUN_SELENIUM=1 backend-python/.venv/bin/python -m pytest backend-python/tests -q",
+      "result": "PASS",
+      "count": 255,
+      "scope": "VERIFIED_UNIT_TEST",
+      "limitation": "All backend tests including the local Selenium fixture; final 255 passed in 7.70s."
+    },
+    {
+      "command": "(cd frontend-java/frontend-java && ./mvnw -q test)",
+      "result": "PASS",
+      "count": 34,
+      "scope": "VERIFIED_UNIT_TEST",
+      "limitation": "33 rendering/proxy tests plus one Spring application test; zero failures/errors/skips."
+    },
+    {
+      "command": "node --test scripts/tests/*.test.js",
+      "result": "PASS",
+      "count": 19,
+      "scope": "VERIFIED_UNIT_TEST",
+      "limitation": "Engine, outcome board and telemetry/navigation helpers."
+    },
+    {
+      "command": "(cd frontend-java/frontend-java && ./mvnw -q -DskipTests package)",
+      "result": "PASS",
+      "count": 1,
+      "scope": "VERIFIED_INTEGRATION",
+      "limitation": "Final jar built while server stopped, then restarted. Tests executed separately."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/verify_race_control_repair.py",
+      "result": "PASS",
+      "count": 20,
+      "scope": "VERIFIED_HISTORICAL",
+      "evidence": "docs/RACE_CONTROL_REPAIR_BROWSER.json",
+      "verified_at": "2026-10-26T19:28:11.924321+00:00",
+      "limitation": "Genuine GP/Q/Sprint, five cuts, 22-driver motion, five widths and replay navigation."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/verify_telemetry_repair_browser.py",
+      "result": "PASS",
+      "count": 4,
+      "scope": "VERIFIED_INTEGRATION",
+      "evidence": "docs/RACE_CONTROL_TELEMETRY_BROWSER.json",
+      "verified_at": "2026-10-26T19:26:56.455630+00:00",
+      "limitation": "Explicit asynchronous/zero/anomaly/no-position HTTP fixtures; not real live reception."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/verify_replay_navigation.py",
+      "result": "PASS",
+      "count": 7,
+      "scope": "VERIFIED_INTEGRATION",
+      "evidence": "docs/RACE_CONTROL_REPLAY_NAVIGATION_VERIFICATION.json",
+      "verified_at": "2026-10-26T19:33:21.602246+00:00",
+      "limitation": "Explicit live eligibility/staleness/expiration/network-error fixtures with a genuine archive destination."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/verify_live_completion_browser.py",
+      "result": "PASS",
+      "count": 27,
+      "scope": "VERIFIED_INTEGRATION",
+      "evidence": "docs/LIVE_COMPLETION_BROWSER.json",
+      "verified_at": "2026-10-26T19:18:05.597169+00:00",
+      "limitation": "27 explicit control/connection/error fixtures, including 20-second timeout."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/verify_timing_integration.py",
+      "result": "PASS",
+      "count": 8,
+      "scope": "VERIFIED_BROWSER",
+      "evidence": "docs/LIVE_BROWSER_VERIFICATION.json",
+      "verified_at": "2026-10-26T19:26:57.566781+00:00",
+      "limitation": "Genuine historical driver/constructor projection, diagnostics, preserved refresh, absent removed pages."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/verify_race_control.py",
+      "result": "PASS",
+      "count": 12,
+      "scope": "VERIFIED_HISTORICAL",
+      "evidence": "docs/RACE_CONTROL_VERIFICATION.json",
+      "verified_at": "2026-10-26T19:26:01.098927+00:00",
+      "limitation": "Genuine FP1 flags/sectors/telemetry, five widths, standalone and actual delayed GP result transitions."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/verify_race_control_strategy.py",
+      "result": "PASS",
+      "count": 9,
+      "scope": "VERIFIED_HISTORICAL",
+      "evidence": "docs/RACE_STRATEGY_VERIFICATION.json",
+      "verified_at": "2026-10-26T19:18:09.504756+00:00",
+      "limitation": "Genuine SQ intermissions/30x playback, wear, incidents, race strategy and widths."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/verify_live_outcome_browser.py",
+      "result": "PASS",
+      "count": 25,
+      "scope": "VERIFIED_BROWSER",
+      "evidence": "docs/evaluation/LIVE_OUTCOME_BROWSER.json",
+      "verified_at": "2026-10-26T19:27:11.841693+00:00",
+      "limitation": "Genuine GP/Sprint board plus explicitly marked fault/live API states, sorting/selection/seek/mobile."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/verify_fastf1_archive.py --browser",
+      "result": "PASS",
+      "count": 1,
+      "scope": "VERIFIED_HISTORICAL",
+      "evidence": "docs/FASTF1_ARCHIVE_VERIFICATION.json",
+      "limitation": "One genuine 20-driver archive; isolated primary-failure and browser transport fixtures, not active live."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/backtest_live_outcomes.py",
+      "result": "PASS",
+      "count": 55,
+      "scope": "VERIFIED_HISTORICAL",
+      "evidence": "docs/evaluation/LIVE_OUTCOME_BACKTEST.json",
+      "limitation": "11 real sessions, 49 estimates, 6 intentional INSUFFICIENT_DATA; not calibrated."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/backtest_race_strategy.py",
+      "result": "PASS",
+      "count": 20,
+      "scope": "VERIFIED_HISTORICAL",
+      "evidence": "docs/evaluation/LIVE_BACKTEST_RESULTS.json",
+      "limitation": "Four sessions at five cuts, 16 strategy estimates; descriptive correlated sample."
+    },
+    {
+      "command": "backend-python/.venv/bin/python scripts/verify_live_outcome_performance.py",
+      "result": "PASS",
+      "count": 10,
+      "scope": "VERIFIED_HISTORICAL",
+      "evidence": "docs/evaluation/LIVE_OUTCOME_PERFORMANCE.json",
+      "limitation": "Ten seed/draw runs plus bounded queue/cache checks; traced allocations, not whole app RSS."
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS",
+      "count": 1,
+      "scope": "VERIFIED_INTEGRATION",
+      "limitation": "Whitespace/conflict sanity check; no git mutation."
+    }
+  ],
+  "resolved_attempts": [
+    "Restricted Selenium localhost socket and Mockito attach attempts were retried with local process permissions; full baseline and final suites passed.",
+    "Historical paused car readout regression first timed out: fixed missing LOADING polling and same-sample RPM render identity; genuine and explicit HTTP tests now pass.",
+    "Navigation test initially tried clicking under the existing replay-start overlay; it now dismisses the actual overlay before the navigation assertion. STALE live join transitions are independently gated on fresh LIVE status.",
+    "The new telemetry fixture initially used a nonexistent empty-note selector; corrected to the actual map explanation; all four cases passed.",
+    "Replacing a running Spring jar caused a transient class-loader error during verification. Server was stopped, rebuilt and restarted; subsequent real FastF1/browser runs passed. No unresolved process error."
+  ],
+  "historical_motion": [
+    {
+      "race_id": 211,
+      "session_key": 11392,
+      "cursor_utc": "2026-10-24T21:10:00.095000+00:00",
+      "roster": 22,
+      "visible_first": 22,
+      "visible_second": 22,
+      "moved": 17,
+      "selected_pit_state": true
+    },
+    {
+      "race_id": 209,
+      "session_key": 11731,
+      "cursor_utc": "2026-10-04T08:43:00.114000+00:00",
+      "roster": 22,
+      "visible_first": 22,
+      "visible_second": 22,
+      "moved": 22,
+      "selected_pit_state": false
+    }
+  ],
+  "outcomes": {
+    "version": "race-outcome-v1",
+    "draws": 1800,
+    "seed": 42,
+    "sessions": 11,
+    "cuts": 55,
+    "estimates": 49,
+    "insufficient_data": 6,
+    "gp_five_cut_full_field": true,
+    "calibration_status": "NOT_VALIDATED",
+    "model_win": {
+      "samples": 49,
+      "top1": 0.5918367346938775,
+      "top3": 0.9387755102040817,
+      "multiclass_brier": 0.6536132653061224,
+      "log_loss": 1.4189321841393467,
+      "top_label_ece_10_bins": 0.22517006802721087,
+      "includes_no_classified_winner_category": true
+    },
+    "model_binary_brier": {
+      "win_probability": 0.0318360337972167,
+      "podium_probability": 0.074068297008075,
+      "top10_probability": 0.12105461398277004,
+      "points_probability": 0.11964351358518026
+    },
+    "matched_leader_top1": 0.7142857142857143,
+    "matched_cutoffs": 49,
+    "not_better_than_leader_top1": true,
+    "runtime_ms": {
+      "p50": 20.343291998869972,
+      "p95": 44.79820809719968
+    }
+  },
+  "performance": {
+    "frame_http_ms_p50": 67.51108300159103,
+    "frame_http_ms_max": 79.03158299814095,
+    "note": "Browser report retains its legacy p95 label; this repair value is the maximum of the bounded measured request set, not a population percentile.",
+    "cold_outcome_ms": 30.55316700192634,
+    "shared_cached_outcome_ms_p50": 0.13779150140180718,
+    "traced_peak_bytes": 3902053,
+    "worker_errors": 0
+  },
+  "live_acceptance": {
+    "status": "PENDING_LIVE_SESSION",
+    "reason": "No real active upstream session reception observed during this repair. Fixtures, historical archives and model tests are separately scoped."
+  },
+  "not_implemented": [
+    "Independent measured wear per wheel",
+    "Measured body-component damage sensors",
+    "Distributed outcome-worker/cache across Flask processes",
+    "Independently validated/calibrated live outcome probabilities"
+  ],
+  "documents": [
+    "docs/RACE_CONTROL_REPAIR_AUDIT.md",
+    "docs/RACE_CONTROL_TELEMETRY_FIX.md",
+    "docs/RACE_CONTROL_REPLAY_VALIDATION.md",
+    "docs/RACE_CONTROL_OUTCOME_FIX.md",
+    "docs/RACE_CONTROL_REPLAY_NAVIGATION.md",
+    "docs/RACE_CONTROL_REPAIR_LIMITATIONS.md",
+    "docs/RACE_CONTROL_REPAIR_REPORT.md"
+  ],
+  "runtime_health": {
+    "flask_5000_http_status": 200,
+    "spring_race_control_8090_http_status": 200,
+    "removed_screen_timing_status": 404,
+    "removed_live_timing_status": 404,
+    "verified_archive_count": 10,
+    "checked_after_final_restart": true
+  }
+}

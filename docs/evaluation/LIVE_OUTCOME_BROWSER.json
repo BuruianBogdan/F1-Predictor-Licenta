@@ -1,0 +1,110 @@
+{
+  "verified_at": "2026-10-26T19:27:11.841693+00:00",
+  "checks": [
+    {
+      "check": "upper_board_real_replay_full_22_driver_field",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "all_five_probability_position_sort_modes",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "board_driver_selection_updates_details_tower_and_map",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "selected_driver_filter_restores_whole_field",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "backward_seek_changes_cutoff_without_future_estimate",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "paused_cursor_still_collects_background_result",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "fast_replay_keeps_clock_map_and_board_running",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "responsive_320",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "responsive_390",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "responsive_768",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "responsive_1440",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "responsive_1920",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "separate_window_probability_board_and_shared_compute",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "fullscreen_board_available",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "diagnostics_projection_strategy_and_refresh_preserved",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "session_switch_immediately_resets_probability_board",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "published_finish_is_result_not_experimental_prediction",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "fresh_live_contract_displays_live_estimate",
+      "status": "VERIFIED_FIXTURE"
+    },
+    {
+      "check": "stale_status_never_falsely_live",
+      "status": "VERIFIED_FIXTURE"
+    },
+    {
+      "check": "model_unavailable_keeps_field_and_null_probabilities",
+      "status": "VERIFIED_FIXTURE"
+    },
+    {
+      "check": "optional_missing_outcome_field_cannot_leave_old_probabilities",
+      "status": "VERIFIED_FIXTURE"
+    },
+    {
+      "check": "api_error_marks_last_known_board_stale",
+      "status": "VERIFIED_FIXTURE"
+    },
+    {
+      "check": "keyboard_driver_selection",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "reduced_motion",
+      "status": "VERIFIED_BROWSER"
+    },
+    {
+      "check": "real_sprint_full_field_and_separate_top8_points_label",
+      "status": "VERIFIED_BROWSER"
+    }
+  ],
+  "browser_errors": [],
+  "real_live_validation": "PENDING_LIVE_SESSION",
+  "http_frame_ms_p50": 48.051082998426864,
+  "http_frame_ms_p95": 58.74841600234504,
+  "payload_bytes_p50": 150960.0
+}

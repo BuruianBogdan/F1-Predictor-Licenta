@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-10-14T16:58:49.110733+00:00",
+  "verified_at": "2026-10-26T19:18:05.597169+00:00",
   "status": "VERIFIED_FIXTURE",
   "real_live_session_tested": false,
   "scenarios": [
@@ -89,6 +89,10 @@
     },
     {
       "scenario": "bounded_request_timeout_without_backend_response",
+      "status": "VERIFIED_FIXTURE"
+    },
+    {
+      "scenario": "outcome_board_stale_after_bounded_backend_timeout",
       "status": "VERIFIED_FIXTURE"
     },
     {

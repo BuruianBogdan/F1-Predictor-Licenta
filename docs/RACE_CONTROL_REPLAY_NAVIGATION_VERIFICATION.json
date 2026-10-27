@@ -1,0 +1,43 @@
+{
+  "verified_at": "2026-10-26T19:33:21.602246+00:00",
+  "checks": [
+    {
+      "check": "stale_live_retains_replay_action_without_new_forecast",
+      "status": "VERIFIED_INTEGRATION",
+      "evidence": "controlled browser navigation fixture"
+    },
+    {
+      "check": "one_verified_replay_choice",
+      "status": "VERIFIED_INTEGRATION",
+      "evidence": "controlled browser navigation fixture"
+    },
+    {
+      "check": "live_to_other_race_replay_has_independent_timeline_and_return_context",
+      "status": "VERIFIED_INTEGRATION",
+      "evidence": "controlled browser navigation fixture"
+    },
+    {
+      "check": "return_to_revalidated_original_live_identity_uses_live_prepare_not_replay",
+      "status": "VERIFIED_INTEGRATION",
+      "evidence": "controlled browser navigation fixture"
+    },
+    {
+      "check": "no_archives_offers_calendar_without_fabrication",
+      "status": "VERIFIED_INTEGRATION",
+      "evidence": "controlled browser navigation fixture"
+    },
+    {
+      "check": "expired_live_context_cannot_navigate_to_unavailable_session",
+      "status": "VERIFIED_INTEGRATION",
+      "evidence": "controlled browser navigation fixture"
+    },
+    {
+      "check": "return_lookup_error_does_not_reuse_previously_valid_live_context",
+      "status": "VERIFIED_INTEGRATION",
+      "evidence": "controlled browser navigation fixture"
+    }
+  ],
+  "browser_errors": [],
+  "real_live_tested": false,
+  "scope": "Synthetic live eligibility/stale state with genuine historical replay target. This verifies navigation contracts only."
+}

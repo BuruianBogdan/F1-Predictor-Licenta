@@ -24,7 +24,7 @@ class TimingCheckpointStore:
 
     def save(self, data, diagnostics):
         allowed = ('meta','drivers','events','locations','telemetry','track','public_state',
-                   'public_laps','public_pit_entries','public_stint_starts','downloaded_at')
+                   'public_laps','public_pit_entries','public_stint_starts','downloaded_at','telemetry_schema_version','telemetry_quality')
         safe_diagnostics={k:copy.deepcopy(diagnostics[k]) for k in ('schema_version','provider_id','session_key','meeting_key','state','transport_state','identity','attempts','recovered','channels','capabilities','cutoff_utc') if k in diagnostics}
         checkpoint = {'schema_version':1,'saved_at':time.time(),'diagnostics':safe_diagnostics,
                       'data':{k:copy.deepcopy(data[k]) for k in allowed if k in data}}
@@ -60,6 +60,11 @@ class TimingCheckpointStore:
             saved_at=checkpoint.get('saved_at')
             if not isinstance(saved_at,(int,float)) or not time.time()-self.retention_seconds<=saved_at<=time.time()+5:return None
             data.update(complete_archive=False,recovered=True,source='Recovered local observations')
+            from data_sources.car_telemetry import normalize_series,SCHEMA_VERSION
+            data['telemetry_quality']={}
+            for n,points in data.get('telemetry',{}).items():
+                data['telemetry'][n],data['telemetry_quality'][n]=normalize_series(points,meta,int(n),'public_signalr',live=True,now=time.time())
+            data['telemetry_schema_version']=SCHEMA_VERSION
             checkpoint['diagnostics'].update(state='STALE',transport_state='DISCONNECTED',recovered=True,
                 error='Recovered checkpoint; no live connection has been started')
             return checkpoint

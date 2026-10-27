@@ -1,0 +1,33 @@
+{
+  "request": {
+    "session_key": 11392,
+    "driver_number": 3,
+    "date>": "2026-10-24T20:54:32.368000+00:00",
+    "date<": "2026-10-24T20:54:32.468000+00:00"
+  },
+  "cached_anomaly": [
+    1792875272.418,
+    0,
+    0,
+    104,
+    104,
+    null,
+    0
+  ],
+  "source": [
+    {
+      "date": "2026-10-24T20:54:32.418000+00:00",
+      "session_key": 11392,
+      "n_gear": 0,
+      "rpm": 0,
+      "throttle": 104,
+      "brake": 104,
+      "drs": null,
+      "speed": 0,
+      "driver_number": 3,
+      "meeting_key": 1297
+    }
+  ],
+  "scope": "Verified historical upstream anomaly; no live reception claim.",
+  "checked_on": "2026-10-26"
+}

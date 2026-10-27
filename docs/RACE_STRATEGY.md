@@ -82,3 +82,9 @@ This work does not alter the earlier limitation of the free live source. Live po
 # October 11 evaluation and quality additions
 
 The strategy formula remains `on-track-strategy-v1`. Live input channel quality, missing fields and clean-pace coverage are now exposed; waiting/stale live inputs pause estimates. [LIVE_BACKTESTING.md](LIVE_BACKTESTING.md) and [LIVE_BACKTEST_RESULTS.json](LIVE_BACKTEST_RESULTS.json) contain a small chronological four-session evaluation at five cutoffs. This is descriptive validation, not calibration, and the strategy underperformed the leader baseline. Older statements that no backtest existed refer to the original implementation date.
+
+## Separate joint outcome model
+
+The upper [Live Outcome board](LIVE_OUTCOME_UI.md) derives Win/Podium/Top10/Points from a common full-field distribution. It does not replace `race_forecast` or The race ahead. The old strategy simulation equations remain available for comparison. `enrich(..., keep_internal=True)` temporarily retains filtered histories for the new builder; private fields are removed before the HTTP response. The shared flag parser now ends neutralisation on explicit track-wide GREEN/CLEAR, fixing post-SC clean-lap coverage. IN THIS LAP / VSC ENDING alone remain neutralised.
+
+The new earlier-season pooled hazard is separate from the old strategy assumptions. [Matched evaluation](LIVE_OUTCOME_EVALUATION.md) reports stronger Top10/Points Brier on this sample but weaker winner Top-1 than the leader baseline. Both versions remain experimental; neither the set wear index nor the new probabilities are measured tyre sensors or calibrated odds.

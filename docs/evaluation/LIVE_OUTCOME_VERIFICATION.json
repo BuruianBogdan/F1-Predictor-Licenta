@@ -1,0 +1,47 @@
+{
+  "verified_at": "2026-10-14T20:51:33.105131+00:00",
+  "branch": "codex/live-outcome-probabilities",
+  "initial_head": "53f611ec9f0817931eba713b22724fb8f8e5dd71",
+  "final_head": "53f611ec9f0817931eba713b22724fb8f8e5dd71",
+  "commits_created": 0,
+  "published": false,
+  "status": [
+    "IMPLEMENTED",
+    "TESTED_OFFLINE",
+    "VERIFIED_HISTORICAL",
+    "VERIFIED_BROWSER",
+    "PENDING_LIVE_SESSION"
+  ],
+  "backend_passed": 226,
+  "java_passed": 33,
+  "javascript_passed": 14,
+  "outcome_browser_checks": 25,
+  "regressions": {
+    "LIVE_COMPLETION_BROWSER.json": {
+      "checks": 27,
+      "verified_at": "2026-10-14T20:22:57.738202+00:00",
+      "browser_errors": []
+    },
+    "LIVE_BROWSER_VERIFICATION.json": {
+      "checks": 8,
+      "verified_at": "2026-10-14T20:24:11.008740+00:00",
+      "browser_errors": []
+    },
+    "RACE_CONTROL_VERIFICATION.json": {
+      "checks": 12,
+      "verified_at": "2026-10-14T20:26:30.883495+00:00",
+      "browser_errors": []
+    },
+    "RACE_STRATEGY_VERIFICATION.json": {
+      "checks": 9,
+      "verified_at": "2026-10-14T20:31:37.240487+00:00",
+      "browser_errors": []
+    }
+  },
+  "historical_sessions": 11,
+  "historical_cutoffs": 55,
+  "estimates": 49,
+  "calibration_status": "NOT_VALIDATED",
+  "active_upstream_live_tested": false,
+  "unresolved_test_failures": 0
+}

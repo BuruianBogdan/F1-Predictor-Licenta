@@ -6,6 +6,8 @@ Formula 1 prediction and analytics platform, developed from an ISS university pr
 
 ## What works
 
+Race Control now includes a persistent **REPLAY** archive chooser, revalidated **Return to live**, cursor-synchronized validated telemetry and compact FP/qualifying guidance. Genuine GP/Sprint full-field probabilities remain explicitly experimental. See the [repair report and exact verification](docs/RACE_CONTROL_REPAIR_REPORT.md), [telemetry contract](docs/RACE_CONTROL_TELEMETRY_FIX.md) and [limits](docs/RACE_CONTROL_REPAIR_LIMITATIONS.md). Active public live reception remains **PENDING_LIVE_SESSION**; historical/browser verification is separate.
+
 - Dynamic current season, last verified race and next scheduled race; generic winner and driver pages.
 - Idempotent Jolpica synchronization, preserved historical data, qualifying, sprints, official standings and data-quality reports.
 - Pre-weekend and post-qualifying forecasts, calibrated sklearn classifiers, an explicit heuristic baseline and chronological evaluation.
@@ -198,3 +200,9 @@ backend-python/.venv/bin/python scripts/verify_live_performance.py
 ```
 
 An actual future session requires selecting its catalog race/session code and running `scripts/verify_live_sources.py --race-id <id> --session <code> --public-probe --seconds 30` while it is running, with other app live connections stopped. This is an explicit probe, not an authenticated or protected-content workaround.
+
+## Joint live race outcome probabilities
+
+Race Control now includes an upper full-field Win / Podium / classified Top10 / Points board for Grand Prix and Sprint. It uses a shared deterministic Monte Carlo distribution, earlier-season empirical retirement exposure, cutoff-filtered inputs and a bounded background worker. Existing strategy, measured map, diagnostics, projections and Tools → Update all sessions remain available.
+
+The model is **EXPERIMENTAL / NOT_VALIDATED**. Historical evaluation covers eleven 2024/2026 sessions at five cuts: 49/55 estimates, six intentionally unavailable. On matched winner cuts, current leader remains stronger at Top-1; no general superiority or real active-session verification is claimed. [Architecture](docs/LIVE_OUTCOME_ARCHITECTURE.md), [model](docs/LIVE_OUTCOME_MODEL.md), [evaluation](docs/LIVE_OUTCOME_EVALUATION.md), [API](docs/LIVE_OUTCOME_API.md), [UI](docs/LIVE_OUTCOME_UI.md), [limitations](docs/LIVE_OUTCOME_LIMITATIONS.md), [completion evidence](docs/LIVE_OUTCOME_COMPLETION_REPORT.md).

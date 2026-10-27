@@ -135,6 +135,10 @@ New response fields include `target`, `event_start_at`, `base_feature_cutoff`, `
 
 ## Free Race Control
 
+- `GET /race-control/{race_id}/replays?return_race={id}&return_session={key}` lists verified complete local archives and an optional currently eligible `return_live` identity. It checks completion/coverage/scope and prefers this weekend, then recent history. Empty lists are legitimate; `calendar_url` points to `/races`. This is a read-only metadata endpoint, not a global download/probe. Spring forwards it under `/race-control/api/{race_id}/replays`.
+- The existing frame now adds `telemetry_context`: schema version 2, provider, driver number, exact column list, sample UTC/epoch, age, state, `field_states`, invalid-field/count evidence, `loading`, legacy RPM refresh flag/error. Canonical arrays always have seven slots, with null for unavailable/invalid fields. Brake is explicitly decoded binary 0/100%; 104 is rejected, not clipped. See [telemetry contract](RACE_CONTROL_TELEMETRY_FIX.md).
+- Invalid session identity returns the existing error contract and must not trigger another session. Explicit LIVE navigation does not fall back to REPLAY after the live window ends. Return eligibility is rechecked before navigation; lookup failure withholds the action.
+
 Live public timing and complete historical replay now have a dedicated viewer at `/race-control`, including a separate window. No paid subscription is used. Public live position / car channels can be unavailable; completed-session replay includes measured positions and telemetry. See [RACE_CONTROL.md](RACE_CONTROL.md) for availability, sources, timestamps and verification.
 
 
@@ -142,3 +146,7 @@ Race Control now includes continuous replay through qualifying intermissions, sm
 # Race Control integration additions
 
 The original catalog/prepare/status/frame API is retained. Source roles, per-channel diagnostics/capabilities, stop and read-only championship projection live under the same namespace; see [LIVE_DIAGNOSTICS.md](LIVE_DIAGNOSTICS.md) for exact routes. Frame additions include `diagnostics`, `championship_projection`, per-field `provenance`, observed stops and an optional seventh compact telemetry column (RPM). Missing values remain null. The removed `/api/live` and OCR services are not restored.
+
+## Race outcome probabilities (additive frame field)
+
+The existing `/race-control/{race_id}/{session_key}/frame` and Spring proxy embed optional `outcome_probabilities`, containing the full roster, four markets, conditional expected position, scoring/retirement assumptions, model/configuration/input identities, event cutoff, generation UTC and quality state. Values are fractions; missing markets are null. COMPUTING and STALE_INPUTS can retain only explicitly labelled older values from the same session/mode; backward seek excludes future estimates. FP/qualifying returns NOT_A_RACE. Complete verified publication returns FINAL_RESULT, identified as a result rather than inference. No extra periodic endpoint was introduced; see [full contract](LIVE_OUTCOME_API.md).
