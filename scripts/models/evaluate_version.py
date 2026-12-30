@@ -20,12 +20,16 @@ import pandas as pd
 import _bootstrap
 from config import BASE_DIR
 from ml.baseline import HeuristicBaselineModel
-from ml.feature_engineering import FEATURES, FeatureEngineeringService
+from ml.feature_engineering import FEATURES, GRID_FEATURES, FeatureEngineeringService
 from ml.race_model import RaceMLModel
 from ml.training import evaluate
 
 IESIRE = BASE_DIR / 'docs' / 'evaluare'
-MODURI = {'PRE_WEEKEND': 'Înainte de weekend', 'POST_QUALIFYING': 'După calificări'}
+MODURI = {
+    'PRE_WEEKEND': 'Înainte de weekend',
+    'POST_QUALIFYING': 'După calificări',
+    'POST_GRID': 'După publicarea grilei',
+}
 MODELE = {
     'baseline': 'Formulă simplă',
     'logistic': 'Regresie logistică',
@@ -49,7 +53,8 @@ PRINCIPALE = ('castigator', 'castigator_top3', 'podium', 'top10', 'eroare_poziti
 
 def masoara_cursa(cursa, model):
     """Compară predicția pentru o cursă cu rezultatul real."""
-    prob = model.predict([{'features': r} for r in cursa[FEATURES].to_dict('records')])
+    coloane = [c for c in FEATURES + GRID_FEATURES if c in cursa]
+    prob = model.predict([{'features': r} for r in cursa[coloane].to_dict('records')])
     real = cursa['position'].to_numpy()
     castigator = np.where(real == 1)[0]
     if len(castigator) != 1:
@@ -97,7 +102,13 @@ def ruleaza(sezoane):
                 assert np.isclose(control['top1_accuracy'], np.mean([c['castigator'] for c in curse]))
                 assert np.isclose(control['position_mae'], np.mean([c['eroare_pozitie'] for c in curse]))
                 randuri += curse
-    return pd.DataFrame(randuri), amprente
+    if len(set(amprente.values())) != 1:
+        raise SystemExit('Momentele predicției nu au fost testate pe aceleași rezultate.')
+    rezultat = pd.DataFrame(randuri)
+    # „date” conține aici grila, fiind ultimul moment evaluat.
+    afectate = date[(date.grid_places_lost >= 5) | (date.pit_lane_start == 1)].date.unique()
+    rezultat['cu_penalizari'] = rezultat.data.isin(afectate).astype(int)
+    return rezultat, amprente
 
 
 def interval(valori, repetari=10000):
@@ -118,8 +129,16 @@ def formateaza(valoare, procent, semn=False):
 
 def compara(nou, vechi):
     """Diferențe pereche: aceeași cursă, același model, două versiuni."""
-    comune = set(nou.model) & set(vechi.model)
-    return diferente(nou[nou.model.isin(comune)], vechi[vechi.model.isin(comune)], ['mod', 'model', 'data'])
+    for coloana in ('mod', 'model'):
+        comune = set(nou[coloana]) & set(vechi[coloana])
+        nou, vechi = nou[nou[coloana].isin(comune)], vechi[vechi[coloana].isin(comune)]
+    return diferente(nou, vechi, ['mod', 'model', 'data'])
+
+
+def compara_grila(date):
+    """Ce aduce grila: același model, aceeași cursă, cu și fără locul real de start."""
+    cu, fara = date[date['mod'] == 'POST_GRID'], date[date['mod'] == 'POST_QUALIFYING']
+    return diferente(cu, fara.assign(mod='POST_GRID'), ['mod', 'model', 'data'])
 
 
 def compara_modele(date):
@@ -176,7 +195,7 @@ def tabel_comparatie(titlu, comparatie):
     return linii + ['']
 
 
-def scrie_raport(nume, date, sezoane, comparatie, fata_de, intre_modele):
+def scrie_raport(nume, date, sezoane, comparatie, fata_de, intre_modele, grila):
     curse = date.groupby(['mod', 'model']).size().iloc[0]
     linii = [
         f'# Rezultate măsurate: {nume}',
@@ -219,6 +238,12 @@ def scrie_raport(nume, date, sezoane, comparatie, fata_de, intre_modele):
             jos, sus = interval(parte[parte.model == m].castigator)
             linii.append(f'- {eticheta}: {formateaza(jos, True)} – {formateaza(sus, True)}')
         linii.append('')
+    penalizari = date[date.cu_penalizari == 1].data.nunique()
+    linii += tabel_comparatie('## Ce aduce grila, față de predicția după calificări', grila['toate'])
+    linii += tabel_comparatie(
+        f'## Ce aduce grila, numai în cele {penalizari} curse cu penalizări mari sau start de la boxe',
+        grila['cu_penalizari'],
+    )
     linii += tabel_comparatie(
         f'## Fiecare model față de {MODELE[REFERINTA].lower()} (modelul din aplicație)', intre_modele
     )
@@ -241,10 +266,12 @@ def main():
     comparatie = None
     if a.fata_de:
         reper = json.loads((IESIRE / a.fata_de / 'metrici.json').read_text(encoding='utf-8'))
-        if reper['amprenta_rezultate'] != amprente:
+        comune = set(reper['amprenta_rezultate']) & set(amprente)
+        if any(reper['amprenta_rezultate'][m] != amprente[m] for m in comune):
             raise SystemExit('Rezultatele reale de test diferă între versiuni; comparația nu ar fi corectă.')
         comparatie = compara(date, pd.read_csv(IESIRE / a.fata_de / 'curse.csv'))
     intre_modele = compara_modele(date)
+    grila = {'toate': compara_grila(date), 'cu_penalizari': compara_grila(date[date.cu_penalizari == 1])}
     dosar.mkdir(parents=True, exist_ok=True)
     date.to_csv(dosar / 'curse.csv', index=False)
     medii = {
@@ -258,18 +285,20 @@ def main():
                 'masurat_la': datetime.now(timezone.utc).isoformat(timespec='seconds'),
                 'sezoane': sorted(a.sezoane),
                 'informatii_folosite': FEATURES,
+                'informatii_grila': GRID_FEATURES,
                 'amprenta_rezultate': amprente,
                 'medii': medii,
                 'fata_de': a.fata_de,
                 'comparatie': comparatie,
                 'intre_modele': intre_modele,
+                'grila': grila,
             },
             indent=2,
             ensure_ascii=False,
         ),
         encoding='utf-8',
     )
-    raport = scrie_raport(a.nume, date, sorted(a.sezoane), comparatie, a.fata_de, intre_modele)
+    raport = scrie_raport(a.nume, date, sorted(a.sezoane), comparatie, a.fata_de, intre_modele, grila)
     (dosar / 'rezultate.md').write_text(raport, encoding='utf-8')
     print(raport)
 

@@ -5,7 +5,7 @@ import numpy as np
 import joblib
 from scipy.stats import spearmanr
 from sklearn.metrics import brier_score_loss, log_loss
-from ml.feature_engineering import FeatureEngineeringService, FEATURES
+from ml.feature_engineering import FeatureEngineeringService, FEATURES, GRID_FEATURES
 from ml.race_model import RaceMLModel
 from ml.baseline import HeuristicBaselineModel
 from config import MODEL_DIR, DATA_DIR
@@ -18,8 +18,9 @@ def evaluate(frame, model=None):
     races = []
     y = []
     p = []
+    columns = [name for name in FEATURES + GRID_FEATURES if name in frame]
     for _, race in frame.groupby('race_id', sort=False):
-        rows = [{'features': row} for row in race[FEATURES].to_dict('records')]
+        rows = [{'features': row} for row in race[columns].to_dict('records')]
         probabilities = (model or HeuristicBaselineModel()).predict(rows)
         win = probabilities['win']
         order = np.argsort(-win, kind='stable')

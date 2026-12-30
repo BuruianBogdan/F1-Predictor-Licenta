@@ -1,0 +1,1967 @@
+{
+  "versiune": "V4a",
+  "masurat_la": "2026-12-30T13:02:07+00:00",
+  "sezoane": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "informatii_folosite": [
+    "races_started_before_target",
+    "season_points_before_target",
+    "championship_position_before_target",
+    "avg_finish_last_3",
+    "avg_finish_last_5",
+    "avg_finish_last_10",
+    "points_last_3",
+    "points_last_5",
+    "points_last_10",
+    "podiums_last_5",
+    "wins_last_10",
+    "finish_rate_last_10",
+    "dnf_rate_last_10",
+    "position_trend",
+    "points_trend",
+    "driver_circuit_avg_finish",
+    "driver_circuit_previous_results",
+    "constructor_points_before_target",
+    "constructor_championship_position",
+    "constructor_avg_finish_last_3",
+    "constructor_avg_finish_last_5",
+    "constructor_points_last_5",
+    "constructor_podium_rate",
+    "constructor_dnf_rate",
+    "constructor_momentum",
+    "qualifying_position",
+    "qualifying_known",
+    "grid_position",
+    "grid_known",
+    "round_number",
+    "regulation_era",
+    "circuit_dnf_rate"
+  ],
+  "informatii_grila": [
+    "grid_places_lost",
+    "pit_lane_start"
+  ],
+  "amprenta_rezultate": {
+    "PRE_WEEKEND": "031d9555d89371409793379d339da11feedba27a057e469da6d4c4925f5b8e73",
+    "POST_QUALIFYING": "031d9555d89371409793379d339da11feedba27a057e469da6d4c4925f5b8e73",
+    "POST_GRID": "031d9555d89371409793379d339da11feedba27a057e469da6d4c4925f5b8e73"
+  },
+  "medii": {
+    "POST_GRID": {
+      "baseline": {
+        "castigator": 0.532608695652174,
+        "castigator_top3": 0.8260869565217391,
+        "podium": 0.605072463768116,
+        "top10": 0.7728260869565217,
+        "pozitie_exacta": 0.1386441647597254,
+        "eroare_pozitie": 3.5408466819221958,
+        "penalizare_probabilitate": 1.458755509822353
+      },
+      "hist_gradient_boosting": {
+        "castigator": 0.5760869565217391,
+        "castigator_top3": 0.8804347826086957,
+        "podium": 0.6557971014492754,
+        "top10": 0.7826086956521737,
+        "pozitie_exacta": 0.13930205949656752,
+        "eroare_pozitie": 3.4885583524027455,
+        "penalizare_probabilitate": 1.3802100281113432
+      },
+      "logistic": {
+        "castigator": 0.5108695652173914,
+        "castigator_top3": 0.8369565217391305,
+        "podium": 0.6630434782608695,
+        "top10": 0.7913043478260869,
+        "pozitie_exacta": 0.14897025171624714,
+        "eroare_pozitie": 3.2401601830663616,
+        "penalizare_probabilitate": 1.3394313576985772
+      },
+      "neural_network": {
+        "castigator": 0.532608695652174,
+        "castigator_top3": 0.8478260869565217,
+        "podium": 0.6485507246376813,
+        "top10": 0.792391304347826,
+        "pozitie_exacta": 0.13492562929061785,
+        "eroare_pozitie": 3.261727688787185,
+        "penalizare_probabilitate": 1.3154180553353474
+      },
+      "xgboost": {
+        "castigator": 0.5760869565217391,
+        "castigator_top3": 0.9021739130434783,
+        "podium": 0.6594202898550725,
+        "top10": 0.7869565217391303,
+        "pozitie_exacta": 0.13821510297482836,
+        "eroare_pozitie": 3.481407322654462,
+        "penalizare_probabilitate": 1.2857867234750935
+      }
+    },
+    "POST_QUALIFYING": {
+      "baseline": {
+        "castigator": 0.532608695652174,
+        "castigator_top3": 0.8152173913043478,
+        "podium": 0.605072463768116,
+        "top10": 0.7717391304347826,
+        "pozitie_exacta": 0.13486842105263158,
+        "eroare_pozitie": 3.5506292906178487,
+        "penalizare_probabilitate": 1.4422566012669507
+      },
+      "hist_gradient_boosting": {
+        "castigator": 0.5652173913043478,
+        "castigator_top3": 0.8804347826086957,
+        "podium": 0.6231884057971014,
+        "top10": 0.7760869565217389,
+        "pozitie_exacta": 0.12889016018306637,
+        "eroare_pozitie": 3.5823798627002295,
+        "penalizare_probabilitate": 1.3887108600183984
+      },
+      "logistic": {
+        "castigator": 0.5217391304347826,
+        "castigator_top3": 0.8478260869565217,
+        "podium": 0.6630434782608696,
+        "top10": 0.792391304347826,
+        "pozitie_exacta": 0.14625286041189933,
+        "eroare_pozitie": 3.249942791762013,
+        "penalizare_probabilitate": 1.3182264058494622
+      },
+      "neural_network": {
+        "castigator": 0.532608695652174,
+        "castigator_top3": 0.8260869565217391,
+        "podium": 0.6231884057971014,
+        "top10": 0.7967391304347826,
+        "pozitie_exacta": 0.1387871853546911,
+        "eroare_pozitie": 3.2812929061784892,
+        "penalizare_probabilitate": 1.3373268722124203
+      },
+      "xgboost": {
+        "castigator": 0.5760869565217391,
+        "castigator_top3": 0.9239130434782609,
+        "podium": 0.6521739130434782,
+        "top10": 0.7804347826086956,
+        "pozitie_exacta": 0.1273169336384439,
+        "eroare_pozitie": 3.5120137299771166,
+        "penalizare_probabilitate": 1.2791136497550684
+      }
+    },
+    "PRE_WEEKEND": {
+      "baseline": {
+        "castigator": 0.4673913043478261,
+        "castigator_top3": 0.7282608695652174,
+        "podium": 0.536231884057971,
+        "top10": 0.7423913043478261,
+        "pozitie_exacta": 0.11802059496567507,
+        "eroare_pozitie": 3.8891876430205956,
+        "penalizare_probabilitate": 1.6895259178546027
+      },
+      "hist_gradient_boosting": {
+        "castigator": 0.5217391304347826,
+        "castigator_top3": 0.75,
+        "podium": 0.5688405797101449,
+        "top10": 0.7489130434782608,
+        "pozitie_exacta": 0.13612700228832955,
+        "eroare_pozitie": 3.9298054919908467,
+        "penalizare_probabilitate": 1.8693432324952506
+      },
+      "logistic": {
+        "castigator": 0.4782608695652174,
+        "castigator_top3": 0.782608695652174,
+        "podium": 0.5579710144927537,
+        "top10": 0.7489130434782608,
+        "pozitie_exacta": 0.11907894736842106,
+        "eroare_pozitie": 3.776086956521739,
+        "penalizare_probabilitate": 1.6405343880116219
+      },
+      "neural_network": {
+        "castigator": 0.5108695652173914,
+        "castigator_top3": 0.7717391304347826,
+        "podium": 0.5507246376811594,
+        "top10": 0.7543478260869564,
+        "pozitie_exacta": 0.10929633867276886,
+        "eroare_pozitie": 3.7943935926773453,
+        "penalizare_probabilitate": 1.5981036557265431
+      },
+      "xgboost": {
+        "castigator": 0.5108695652173914,
+        "castigator_top3": 0.782608695652174,
+        "podium": 0.5543478260869564,
+        "top10": 0.7521739130434781,
+        "pozitie_exacta": 0.11636155606407321,
+        "eroare_pozitie": 3.946338672768879,
+        "penalizare_probabilitate": 1.7429844611526832
+      }
+    }
+  },
+  "fata_de": "V3",
+  "comparatie": [
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "castigator",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "podium",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "top10",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "logistic",
+      "metrica": "castigator",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "logistic",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "logistic",
+      "metrica": "podium",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "logistic",
+      "metrica": "top10",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "logistic",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "podium",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "top10",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "xgboost",
+      "metrica": "castigator",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "xgboost",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "xgboost",
+      "metrica": "podium",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "xgboost",
+      "metrica": "top10",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "xgboost",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "neural_network",
+      "metrica": "castigator",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "neural_network",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "neural_network",
+      "metrica": "podium",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "neural_network",
+      "metrica": "top10",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "neural_network",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "castigator",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "podium",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "top10",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "logistic",
+      "metrica": "castigator",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "logistic",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "logistic",
+      "metrica": "podium",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "logistic",
+      "metrica": "top10",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "logistic",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "podium",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "top10",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "xgboost",
+      "metrica": "castigator",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "xgboost",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "xgboost",
+      "metrica": "podium",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "xgboost",
+      "metrica": "top10",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "xgboost",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "neural_network",
+      "metrica": "castigator",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "neural_network",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "neural_network",
+      "metrica": "podium",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "neural_network",
+      "metrica": "top10",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "neural_network",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    }
+  ],
+  "intre_modele": [
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "castigator",
+      "diferenta": -0.010869565217391304,
+      "interval": [
+        -0.11956521739130435,
+        0.09782608695652174
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "castigator_top3",
+      "diferenta": -0.05434782608695652,
+      "interval": [
+        -0.15217391304347827,
+        0.03260869565217391
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "podium",
+      "diferenta": -0.021739130434782615,
+      "interval": [
+        -0.07246376811594202,
+        0.025362318840579712
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "top10",
+      "diferenta": -0.006521739130434781,
+      "interval": [
+        -0.020652173913043477,
+        0.006521739130434788
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.11310068649885588,
+      "interval": [
+        -0.015220251716247118,
+        0.24244851258581235
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "castigator",
+      "diferenta": 0.010869565217391304,
+      "interval": [
+        -0.08695652173913043,
+        0.10869565217391304
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "castigator_top3",
+      "diferenta": -0.03260869565217391,
+      "interval": [
+        -0.11956521739130435,
+        0.05434782608695652
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "podium",
+      "diferenta": -0.05797101449275362,
+      "interval": [
+        -0.10507246376811598,
+        -0.007246376811594208
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "top10",
+      "diferenta": -0.020652173913043477,
+      "interval": [
+        -0.03478260869565218,
+        -0.006521739130434781
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.3006864988558352,
+      "interval": [
+        0.19130434782608696,
+        0.40612128146453086
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "baseline",
+      "metrica": "castigator",
+      "diferenta": 0.021739130434782608,
+      "interval": [
+        -0.07608695652173914,
+        0.11956521739130435
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "baseline",
+      "metrica": "castigator_top3",
+      "diferenta": -0.010869565217391304,
+      "interval": [
+        -0.09782608695652174,
+        0.07608695652173914
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "baseline",
+      "metrica": "podium",
+      "diferenta": -0.05797101449275362,
+      "interval": [
+        -0.10507246376811594,
+        -0.010869565217391308
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "baseline",
+      "metrica": "top10",
+      "diferenta": -0.018478260869565215,
+      "interval": [
+        -0.03260869565217392,
+        -0.003260869565217393
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "baseline",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.3006864988558352,
+      "interval": [
+        0.18260869565217397,
+        0.41332951945080076
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator",
+      "diferenta": 0.043478260869565216,
+      "interval": [
+        -0.03260869565217391,
+        0.11956521739130435
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator_top3",
+      "diferenta": -0.03260869565217391,
+      "interval": [
+        -0.09782608695652174,
+        0.03260869565217391
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "podium",
+      "diferenta": 0.01086956521739131,
+      "interval": [
+        -0.03260869565217391,
+        0.050724637681159424
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "top10",
+      "diferenta": -1.206764157201257e-18,
+      "interval": [
+        -0.01195652173913044,
+        0.013043478260869563
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.15371853546910758,
+      "interval": [
+        0.020765160183066397,
+        0.28232265446224253
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator",
+      "diferenta": 0.043478260869565216,
+      "interval": [
+        -0.043478260869565216,
+        0.13043478260869565
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator_top3",
+      "diferenta": 0.03260869565217391,
+      "interval": [
+        -0.03260869565217391,
+        0.09782608695652174
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "podium",
+      "diferenta": -0.03985507246376811,
+      "interval": [
+        -0.07608695652173914,
+        -0.003623188405797105
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "top10",
+      "diferenta": -0.016304347826086963,
+      "interval": [
+        -0.030434782608695653,
+        -0.003260869565217392
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.3324370709382151,
+      "interval": [
+        0.22591390160183064,
+        0.43890303203661324
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator",
+      "diferenta": 0.06521739130434782,
+      "interval": [
+        -0.021739130434782608,
+        0.15217391304347827
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator_top3",
+      "diferenta": 0.043478260869565216,
+      "interval": [
+        -0.021739130434782608,
+        0.10869565217391304
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "hist_gradient_boosting",
+      "metrica": "podium",
+      "diferenta": -0.007246376811594201,
+      "interval": [
+        -0.04347826086956523,
+        0.03260869565217391
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "hist_gradient_boosting",
+      "metrica": "top10",
+      "diferenta": -0.008695652173913044,
+      "interval": [
+        -0.020652173913043487,
+        0.0043478260869565235
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "hist_gradient_boosting",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.24839816933638442,
+      "interval": [
+        0.1467963386727689,
+        0.3518306636155606
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "xgboost",
+      "metrica": "castigator",
+      "diferenta": 0.03260869565217391,
+      "interval": [
+        -0.010869565217391304,
+        0.08695652173913043
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "xgboost",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        -0.05434782608695652,
+        0.05434782608695652
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "xgboost",
+      "metrica": "podium",
+      "diferenta": -0.003623188405797104,
+      "interval": [
+        -0.03985507246376811,
+        0.032608695652173905
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "xgboost",
+      "metrica": "top10",
+      "diferenta": 0.003260869565217388,
+      "interval": [
+        -0.007608695652173915,
+        0.014130434782608694
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "xgboost",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.17025171624713964,
+      "interval": [
+        0.05320223112128153,
+        0.28793049199084664
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "xgboost",
+      "metrica": "castigator",
+      "diferenta": 0.05434782608695652,
+      "interval": [
+        -0.021739130434782608,
+        0.13043478260869565
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "xgboost",
+      "metrica": "castigator_top3",
+      "diferenta": 0.07608695652173914,
+      "interval": [
+        0.021739130434782608,
+        0.14130434782608695
+      ],
+      "verdict": "mai bine"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "xgboost",
+      "metrica": "podium",
+      "diferenta": -0.010869565217391308,
+      "interval": [
+        -0.04710144927536231,
+        0.02536231884057971
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "xgboost",
+      "metrica": "top10",
+      "diferenta": -0.01195652173913044,
+      "interval": [
+        -0.02173913043478262,
+        -0.0021739130434782652
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "xgboost",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.26207093821510297,
+      "interval": [
+        0.157837528604119,
+        0.36859267734553786
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "xgboost",
+      "metrica": "castigator",
+      "diferenta": 0.06521739130434782,
+      "interval": [
+        -0.021739130434782608,
+        0.15217391304347827
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "xgboost",
+      "metrica": "castigator_top3",
+      "diferenta": 0.06521739130434782,
+      "interval": [
+        0.0,
+        0.13043478260869565
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "xgboost",
+      "metrica": "podium",
+      "diferenta": -0.0036231884057971054,
+      "interval": [
+        -0.03985507246376812,
+        0.03260869565217391
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "xgboost",
+      "metrica": "top10",
+      "diferenta": -0.004347826086956525,
+      "interval": [
+        -0.016304347826086963,
+        0.007608695652173912
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "xgboost",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.24124713958810073,
+      "interval": [
+        0.1391304347826087,
+        0.34147883295194503
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "neural_network",
+      "metrica": "castigator",
+      "diferenta": 0.03260869565217391,
+      "interval": [
+        0.0,
+        0.07608695652173914
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "neural_network",
+      "metrica": "castigator_top3",
+      "diferenta": -0.010869565217391304,
+      "interval": [
+        -0.05434782608695652,
+        0.03260869565217391
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "neural_network",
+      "metrica": "podium",
+      "diferenta": -0.0072463768115942065,
+      "interval": [
+        -0.03985507246376811,
+        0.02536231884057971
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "neural_network",
+      "metrica": "top10",
+      "diferenta": 0.005434782608695649,
+      "interval": [
+        -0.0021739130434782665,
+        0.014130434782608694
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "neural_network",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.018306636155606414,
+      "interval": [
+        -0.04136298627002286,
+        0.07591676201373
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "neural_network",
+      "metrica": "castigator",
+      "diferenta": 0.010869565217391304,
+      "interval": [
+        -0.06521739130434782,
+        0.08695652173913043
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "neural_network",
+      "metrica": "castigator_top3",
+      "diferenta": -0.021739130434782608,
+      "interval": [
+        -0.06521739130434782,
+        0.021739130434782608
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "neural_network",
+      "metrica": "podium",
+      "diferenta": -0.03985507246376812,
+      "interval": [
+        -0.06884057971014493,
+        -0.010869565217391308
+      ],
+      "verdict": "mai slab"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "neural_network",
+      "metrica": "top10",
+      "diferenta": 0.004347826086956521,
+      "interval": [
+        -0.0054347826086956555,
+        0.014130434782608699
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "neural_network",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.031350114416476,
+      "interval": [
+        -0.014473684210526283,
+        0.07683066361556067
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "neural_network",
+      "metrica": "castigator",
+      "diferenta": 0.021739130434782608,
+      "interval": [
+        -0.043478260869565216,
+        0.08695652173913043
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "neural_network",
+      "metrica": "castigator_top3",
+      "diferenta": 0.010869565217391304,
+      "interval": [
+        -0.043478260869565216,
+        0.06521739130434782
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "neural_network",
+      "metrica": "podium",
+      "diferenta": -0.014492753623188404,
+      "interval": [
+        -0.043478260869565216,
+        0.014492753623188404
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "neural_network",
+      "metrica": "top10",
+      "diferenta": 0.0010869565217391278,
+      "interval": [
+        -0.010869565217391314,
+        0.013043478260869563
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_GRID",
+      "model": "neural_network",
+      "metrica": "eroare_pozitie",
+      "diferenta": 0.021567505720823804,
+      "interval": [
+        -0.01756292906178487,
+        0.060812356979405055
+      ],
+      "verdict": "neconcludent"
+    }
+  ],
+  "grila": {
+    "toate": [
+      {
+        "mod": "POST_GRID",
+        "model": "baseline",
+        "metrica": "castigator",
+        "diferenta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "baseline",
+        "metrica": "castigator_top3",
+        "diferenta": 0.010869565217391304,
+        "interval": [
+          0.0,
+          0.03260869565217391
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "baseline",
+        "metrica": "podium",
+        "diferenta": 6.033820786006285e-19,
+        "interval": [
+          -0.014492753623188404,
+          0.014492753623188408
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "baseline",
+        "metrica": "top10",
+        "diferenta": 0.001086956521739134,
+        "interval": [
+          -0.004347826086956522,
+          0.006521739130434791
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "baseline",
+        "metrica": "eroare_pozitie",
+        "diferenta": -0.009782608695652183,
+        "interval": [
+          -0.03600400457665904,
+          0.01744851258581235
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "logistic",
+        "metrica": "castigator",
+        "diferenta": -0.010869565217391304,
+        "interval": [
+          -0.05434782608695652,
+          0.021739130434782608
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "logistic",
+        "metrica": "castigator_top3",
+        "diferenta": -0.010869565217391304,
+        "interval": [
+          -0.05434782608695652,
+          0.03260869565217391
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "logistic",
+        "metrica": "podium",
+        "diferenta": 1.206764157201257e-18,
+        "interval": [
+          -0.021739130434782608,
+          0.021739130434782608
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "logistic",
+        "metrica": "top10",
+        "diferenta": -0.0010869565217391302,
+        "interval": [
+          -0.006521739130434786,
+          0.004347826086956525
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "logistic",
+        "metrica": "eroare_pozitie",
+        "diferenta": -0.009782608695652173,
+        "interval": [
+          -0.05211670480549198,
+          0.033754290617848966
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "hist_gradient_boosting",
+        "metrica": "castigator",
+        "diferenta": 0.010869565217391304,
+        "interval": [
+          -0.043478260869565216,
+          0.06521739130434782
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "hist_gradient_boosting",
+        "metrica": "castigator_top3",
+        "diferenta": 0.0,
+        "interval": [
+          -0.05434782608695652,
+          0.05434782608695652
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "hist_gradient_boosting",
+        "metrica": "podium",
+        "diferenta": 0.03260869565217392,
+        "interval": [
+          0.007246376811594201,
+          0.06159420289855072
+        ],
+        "verdict": "mai bine"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "hist_gradient_boosting",
+        "metrica": "top10",
+        "diferenta": 0.006521739130434786,
+        "interval": [
+          -0.005434782608695648,
+          0.018478260869565225
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "hist_gradient_boosting",
+        "metrica": "eroare_pozitie",
+        "diferenta": -0.09382151029748284,
+        "interval": [
+          -0.1532036613272311,
+          -0.03695652173913047
+        ],
+        "verdict": "mai bine"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "xgboost",
+        "metrica": "castigator",
+        "diferenta": 0.0,
+        "interval": [
+          -0.05434782608695652,
+          0.05434782608695652
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "xgboost",
+        "metrica": "castigator_top3",
+        "diferenta": -0.021739130434782608,
+        "interval": [
+          -0.05434782608695652,
+          0.0
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "xgboost",
+        "metrica": "podium",
+        "diferenta": 0.007246376811594205,
+        "interval": [
+          -0.014492753623188408,
+          0.028985507246376815
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "xgboost",
+        "metrica": "top10",
+        "diferenta": 0.006521739130434786,
+        "interval": [
+          -0.002173913043478264,
+          0.015217391304347835
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "xgboost",
+        "metrica": "eroare_pozitie",
+        "diferenta": -0.030606407322654496,
+        "interval": [
+          -0.09038901601830662,
+          0.030263157894736797
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "neural_network",
+        "metrica": "castigator",
+        "diferenta": 0.0,
+        "interval": [
+          -0.06521739130434782,
+          0.06521739130434782
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "neural_network",
+        "metrica": "castigator_top3",
+        "diferenta": 0.021739130434782608,
+        "interval": [
+          0.0,
+          0.05434782608695652
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "neural_network",
+        "metrica": "podium",
+        "diferenta": 0.025362318840579712,
+        "interval": [
+          2.413528314402514e-18,
+          0.050724637681159424
+        ],
+        "verdict": "mai bine"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "neural_network",
+        "metrica": "top10",
+        "diferenta": -0.0043478260869565235,
+        "interval": [
+          -0.013043478260869568,
+          0.003260869565217393
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "neural_network",
+        "metrica": "eroare_pozitie",
+        "diferenta": -0.019565217391304363,
+        "interval": [
+          -0.07728832951945082,
+          0.04022025171624713
+        ],
+        "verdict": "neconcludent"
+      }
+    ],
+    "cu_penalizari": [
+      {
+        "mod": "POST_GRID",
+        "model": "baseline",
+        "metrica": "castigator",
+        "diferenta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "baseline",
+        "metrica": "castigator_top3",
+        "diferenta": 0.030303030303030304,
+        "interval": [
+          0.0,
+          0.09090909090909091
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "baseline",
+        "metrica": "podium",
+        "diferenta": 0.010101010101010104,
+        "interval": [
+          -0.0202020202020202,
+          0.0505050505050505
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "baseline",
+        "metrica": "top10",
+        "diferenta": 0.009090909090909103,
+        "interval": [
+          -0.0030303030303030264,
+          0.021212121212121234
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "baseline",
+        "metrica": "eroare_pozitie",
+        "diferenta": -0.0030303030303030463,
+        "interval": [
+          -0.06363636363636363,
+          0.060606060606060524
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "logistic",
+        "metrica": "castigator",
+        "diferenta": 0.0,
+        "interval": [
+          -0.09090909090909091,
+          0.09090909090909091
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "logistic",
+        "metrica": "castigator_top3",
+        "diferenta": -0.030303030303030304,
+        "interval": [
+          -0.12121212121212122,
+          0.06060606060606061
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "logistic",
+        "metrica": "podium",
+        "diferenta": 0.010101010101010104,
+        "interval": [
+          -0.030303030303030304,
+          0.05050505050505051
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "logistic",
+        "metrica": "top10",
+        "diferenta": 3.3643121958338078e-18,
+        "interval": [
+          -0.012121212121212118,
+          0.012121212121212128
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "logistic",
+        "metrica": "eroare_pozitie",
+        "diferenta": -0.021212121212121182,
+        "interval": [
+          -0.12121212121212122,
+          0.07878787878787884
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "hist_gradient_boosting",
+        "metrica": "castigator",
+        "diferenta": 0.0,
+        "interval": [
+          -0.12121212121212122,
+          0.12121212121212122
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "hist_gradient_boosting",
+        "metrica": "castigator_top3",
+        "diferenta": -0.030303030303030304,
+        "interval": [
+          -0.15151515151515152,
+          0.06060606060606061
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "hist_gradient_boosting",
+        "metrica": "podium",
+        "diferenta": 0.0101010101010101,
+        "interval": [
+          -0.04040404040404041,
+          0.06060606060606061
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "hist_gradient_boosting",
+        "metrica": "top10",
+        "diferenta": 0.006060606060606062,
+        "interval": [
+          -0.015151515151515159,
+          0.027272727272727285
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "hist_gradient_boosting",
+        "metrica": "eroare_pozitie",
+        "diferenta": -0.0696969696969697,
+        "interval": [
+          -0.17575757575757578,
+          0.027272727272727323
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "xgboost",
+        "metrica": "castigator",
+        "diferenta": -0.030303030303030304,
+        "interval": [
+          -0.12121212121212122,
+          0.06060606060606061
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "xgboost",
+        "metrica": "castigator_top3",
+        "diferenta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "xgboost",
+        "metrica": "podium",
+        "diferenta": 0.030303030303030304,
+        "interval": [
+          -0.0202020202020202,
+          0.08080808080808081
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "xgboost",
+        "metrica": "top10",
+        "diferenta": 0.006060606060606059,
+        "interval": [
+          -0.0090909090909091,
+          0.021212121212121217
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "xgboost",
+        "metrica": "eroare_pozitie",
+        "diferenta": -0.05757575757575759,
+        "interval": [
+          -0.15454545454545457,
+          0.042424242424242316
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "neural_network",
+        "metrica": "castigator",
+        "diferenta": 0.0,
+        "interval": [
+          -0.09090909090909091,
+          0.09090909090909091
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "neural_network",
+        "metrica": "castigator_top3",
+        "diferenta": 0.030303030303030304,
+        "interval": [
+          0.0,
+          0.09090909090909091
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "neural_network",
+        "metrica": "podium",
+        "diferenta": 5.046468293750712e-18,
+        "interval": [
+          -0.0505050505050505,
+          0.050505050505050504
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "neural_network",
+        "metrica": "top10",
+        "diferenta": 3.3643121958338078e-18,
+        "interval": [
+          -0.018181818181818184,
+          0.015151515151515166
+        ],
+        "verdict": "neconcludent"
+      },
+      {
+        "mod": "POST_GRID",
+        "model": "neural_network",
+        "metrica": "eroare_pozitie",
+        "diferenta": -0.012121212121212132,
+        "interval": [
+          -0.14242424242424243,
+          0.12424242424242421
+        ],
+        "verdict": "neconcludent"
+      }
+    ]
+  }
+}
