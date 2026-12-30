@@ -1,0 +1,441 @@
+{
+  "versiune": "V2",
+  "masurat_la": "2026-12-30T11:53:39+00:00",
+  "sezoane": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "informatii_folosite": [
+    "races_started_before_target",
+    "season_points_before_target",
+    "championship_position_before_target",
+    "avg_finish_last_3",
+    "avg_finish_last_5",
+    "avg_finish_last_10",
+    "points_last_3",
+    "points_last_5",
+    "points_last_10",
+    "podiums_last_5",
+    "wins_last_10",
+    "finish_rate_last_10",
+    "dnf_rate_last_10",
+    "position_trend",
+    "points_trend",
+    "driver_circuit_avg_finish",
+    "driver_circuit_previous_results",
+    "constructor_points_before_target",
+    "constructor_championship_position",
+    "constructor_avg_finish_last_3",
+    "constructor_avg_finish_last_5",
+    "constructor_points_last_5",
+    "constructor_podium_rate",
+    "constructor_dnf_rate",
+    "constructor_momentum",
+    "qualifying_position",
+    "qualifying_known",
+    "grid_position",
+    "grid_known",
+    "round_number",
+    "regulation_era",
+    "circuit_dnf_rate"
+  ],
+  "amprenta_rezultate": {
+    "PRE_WEEKEND": "031d9555d89371409793379d339da11feedba27a057e469da6d4c4925f5b8e73",
+    "POST_QUALIFYING": "031d9555d89371409793379d339da11feedba27a057e469da6d4c4925f5b8e73"
+  },
+  "medii": {
+    "POST_QUALIFYING": {
+      "baseline": {
+        "castigator": 0.532608695652174,
+        "castigator_top3": 0.8152173913043478,
+        "podium": 0.605072463768116,
+        "top10": 0.7717391304347826,
+        "pozitie_exacta": 0.13486842105263158,
+        "eroare_pozitie": 3.5506292906178487,
+        "penalizare_probabilitate": 1.4422566012669507
+      },
+      "hist_gradient_boosting": {
+        "castigator": 0.5652173913043478,
+        "castigator_top3": 0.8804347826086957,
+        "podium": 0.6231884057971014,
+        "top10": 0.7760869565217389,
+        "pozitie_exacta": 0.12889016018306637,
+        "eroare_pozitie": 3.5823798627002295,
+        "penalizare_probabilitate": 1.3887108600183984
+      },
+      "logistic": {
+        "castigator": 0.5217391304347826,
+        "castigator_top3": 0.8478260869565217,
+        "podium": 0.6630434782608696,
+        "top10": 0.792391304347826,
+        "pozitie_exacta": 0.14625286041189933,
+        "eroare_pozitie": 3.249942791762013,
+        "penalizare_probabilitate": 1.3182264058494622
+      }
+    },
+    "PRE_WEEKEND": {
+      "baseline": {
+        "castigator": 0.4673913043478261,
+        "castigator_top3": 0.7282608695652174,
+        "podium": 0.536231884057971,
+        "top10": 0.7423913043478261,
+        "pozitie_exacta": 0.11802059496567507,
+        "eroare_pozitie": 3.8891876430205956,
+        "penalizare_probabilitate": 1.6895259178546027
+      },
+      "hist_gradient_boosting": {
+        "castigator": 0.5217391304347826,
+        "castigator_top3": 0.75,
+        "podium": 0.5688405797101449,
+        "top10": 0.7489130434782608,
+        "pozitie_exacta": 0.13612700228832955,
+        "eroare_pozitie": 3.9298054919908467,
+        "penalizare_probabilitate": 1.8693432324952506
+      },
+      "logistic": {
+        "castigator": 0.4782608695652174,
+        "castigator_top3": 0.782608695652174,
+        "podium": 0.5579710144927537,
+        "top10": 0.7489130434782608,
+        "pozitie_exacta": 0.11907894736842106,
+        "eroare_pozitie": 3.776086956521739,
+        "penalizare_probabilitate": 1.6405343880116219
+      }
+    }
+  },
+  "fata_de": "V1",
+  "comparatie": [
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "castigator",
+      "diferenta": 0.010869565217391304,
+      "interval": [
+        0.0,
+        0.03260869565217391
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "podium",
+      "diferenta": 0.003623188405797101,
+      "interval": [
+        0.0,
+        0.010869565217391304
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "top10",
+      "diferenta": 0.0,
+      "interval": [
+        -0.0032608695652173907,
+        0.0032608695652173907
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "baseline",
+      "metrica": "eroare_pozitie",
+      "diferenta": -0.004405034324942776,
+      "interval": [
+        -0.01853546910755144,
+        0.008695652173913037
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "logistic",
+      "metrica": "castigator",
+      "diferenta": -0.021739130434782608,
+      "interval": [
+        -0.05434782608695652,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "logistic",
+      "metrica": "castigator_top3",
+      "diferenta": -0.010869565217391304,
+      "interval": [
+        -0.05434782608695652,
+        0.03260869565217391
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "logistic",
+      "metrica": "podium",
+      "diferenta": -0.014492753623188404,
+      "interval": [
+        -0.03260869565217391,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "logistic",
+      "metrica": "top10",
+      "diferenta": -0.0021739130434782605,
+      "interval": [
+        -0.010869565217391304,
+        0.006521739130434782
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "logistic",
+      "metrica": "eroare_pozitie",
+      "diferenta": -0.12356979405034321,
+      "interval": [
+        -0.20869565217391292,
+        -0.04136155606407322
+      ],
+      "verdict": "mai bine"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator",
+      "diferenta": -0.010869565217391304,
+      "interval": [
+        -0.05434782608695652,
+        0.021739130434782608
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator_top3",
+      "diferenta": 0.010869565217391304,
+      "interval": [
+        0.0,
+        0.03260869565217391
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "podium",
+      "diferenta": 0.010869565217391304,
+      "interval": [
+        -0.007246376811594204,
+        0.028985507246376815
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "top10",
+      "diferenta": 0.009782608695652176,
+      "interval": [
+        0.0010869565217391363,
+        0.018478260869565225
+      ],
+      "verdict": "mai bine"
+    },
+    {
+      "mod": "PRE_WEEKEND",
+      "model": "hist_gradient_boosting",
+      "metrica": "eroare_pozitie",
+      "diferenta": -0.09342105263157895,
+      "interval": [
+        -0.14130434782608697,
+        -0.04988558352402748
+      ],
+      "verdict": "mai bine"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "castigator",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "podium",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "top10",
+      "diferenta": 0.0021739130434782605,
+      "interval": [
+        0.0,
+        0.005434782608695651
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "baseline",
+      "metrica": "eroare_pozitie",
+      "diferenta": -2.413528314402514e-17,
+      "interval": [
+        -0.013043478260869606,
+        0.013043478260869533
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "logistic",
+      "metrica": "castigator",
+      "diferenta": -0.010869565217391304,
+      "interval": [
+        -0.03260869565217391,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "logistic",
+      "metrica": "castigator_top3",
+      "diferenta": -0.010869565217391304,
+      "interval": [
+        -0.03260869565217391,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "logistic",
+      "metrica": "podium",
+      "diferenta": 0.003623188405797102,
+      "interval": [
+        0.0,
+        0.010869565217391304
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "logistic",
+      "metrica": "top10",
+      "diferenta": 0.0054347826086956555,
+      "interval": [
+        -0.0021739130434782626,
+        0.014130434782608699
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "logistic",
+      "metrica": "eroare_pozitie",
+      "diferenta": -0.02276887871853549,
+      "interval": [
+        -0.06086956521739134,
+        0.017391304347826042
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator",
+      "diferenta": -0.010869565217391304,
+      "interval": [
+        -0.03260869565217391,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "castigator_top3",
+      "diferenta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "podium",
+      "diferenta": 6.033820786006285e-19,
+      "interval": [
+        -0.010869565217391304,
+        0.010869565217391304
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "top10",
+      "diferenta": 0.006521739130434785,
+      "interval": [
+        -0.0032608695652173894,
+        0.016304347826086963
+      ],
+      "verdict": "neconcludent"
+    },
+    {
+      "mod": "POST_QUALIFYING",
+      "model": "hist_gradient_boosting",
+      "metrica": "eroare_pozitie",
+      "diferenta": -0.03157894736842108,
+      "interval": [
+        -0.06315789473684212,
+        -0.00017019450800920464
+      ],
+      "verdict": "mai bine"
+    }
+  ]
+}

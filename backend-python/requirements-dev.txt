@@ -2,3 +2,4 @@
 pytest>=8,<10
 selenium>=4.20,<5
 fastf1>=3.5,<4
+xgboost>=3,<4

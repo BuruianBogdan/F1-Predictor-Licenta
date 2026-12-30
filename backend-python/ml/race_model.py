@@ -6,18 +6,33 @@ import joblib
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, VotingClassifier
+from sklearn.neural_network import MLPClassifier
 from ml.feature_engineering import FEATURES
 from config import MODEL_DIR
 from services.season_service import parse_time
 
+def create_classifier(algorithm,seed=42):
+    """Setări alese înainte de testare; nu au fost ajustate pe sezoanele de test."""
+    if algorithm=='logistic':return make_pipeline(StandardScaler(),LogisticRegression(max_iter=1500,C=0.2))
+    if algorithm=='hist_gradient_boosting':return HistGradientBoostingClassifier(max_iter=120,max_leaf_nodes=12,l2_regularization=5,random_state=seed)
+    if algorithm=='xgboost':
+        # Import la cerere: aplicația poate rula fără acest pachet opțional.
+        from xgboost import XGBClassifier
+        return XGBClassifier(n_estimators=300,max_depth=3,learning_rate=0.03,subsample=0.8,colsample_bytree=0.8,min_child_weight=5,reg_lambda=5,random_state=seed,n_jobs=4,eval_metric='logloss')
+    if algorithm=='neural_network':
+        # Media a cinci rețele mici reduce dependența de inițializarea aleatoare.
+        return VotingClassifier([(f'net{i}',make_pipeline(StandardScaler(),MLPClassifier(hidden_layer_sizes=(16,),alpha=1.0,learning_rate_init=0.005,max_iter=600,random_state=seed*100+i))) for i in range(5)],voting='soft')
+    raise ValueError(f'Unknown algorithm: {algorithm}')
+
 class RaceMLModel:
-    def __init__(self, algorithm='logistic'):
+    def __init__(self, algorithm='logistic', seed=42):
+        self.seed=seed
         self.algorithm=algorithm;self.models={};self.calibrators={};self.metadata={}
     def fit(self, fit, calibration):
         for label in ('winner','podium','points_finish'):
             if fit[label].nunique()<2 or calibration[label].nunique()<2:raise ValueError('Both classes required for temporal fitting/calibration')
-            model=make_pipeline(StandardScaler(),LogisticRegression(max_iter=1500,C=0.2)) if self.algorithm=='logistic' else HistGradientBoostingClassifier(max_iter=120,max_leaf_nodes=12,l2_regularization=5,random_state=42)
+            model=create_classifier(self.algorithm,self.seed)
             model.fit(fit[FEATURES].to_numpy(),fit[label].to_numpy())
             raw=np.clip(model.predict_proba(calibration[FEATURES].to_numpy())[:,1],1e-6,1-1e-6)
             calibrator=LogisticRegression(C=10,max_iter=1000).fit(np.log(raw/(1-raw)).reshape(-1,1),calibration[label].to_numpy())

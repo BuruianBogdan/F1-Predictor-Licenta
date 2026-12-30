@@ -28,8 +28,9 @@ FEATURES = [
 ]
 
 def is_finished(status):
+    # Sursa nota piloții cu tur pierdut „+1 Lap” până în 2022 și „Lapped” din 2023.
     text=(status or '').lower()
-    return text=='finished' or (text.startswith('+') and 'lap' in text)
+    return text in ('finished','lapped') or (text.startswith('+') and 'lap' in text)
 def safe_position(position,default=20): return position if position and position>0 else default
 def mean(values,default=0.0): return float(np.mean(values)) if values else float(default)
 def trend(values): return float(np.polyfit(np.arange(len(values)),values,1)[0]) if len(values)>1 else 0.0

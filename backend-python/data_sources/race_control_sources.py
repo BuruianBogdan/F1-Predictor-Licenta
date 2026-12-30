@@ -72,7 +72,7 @@ class FastF1RaceControlArchive:
                 'team':r.get('TeamName'),'color':'#'+str(r.get('TeamColor') or '939AA6')})
             pos=numeric(r.get('Position'),1,30);status=str(r.get('Status') or '')
             events['session_result'].append({'driver_number':n,'position':int(pos) if pos else None,
-                                            'dnf':status not in ('Finished','') and '+' not in status,'dsq':'Disqualified' in status,'dns':'Did not start' in status})
+                                            'dnf':status not in ('Finished','Lapped','') and '+' not in status,'dsq':'Disqualified' in status,'dns':'Did not start' in status})
         for _,r in selected.laps.iterrows():
             n=int(r['DriverNumber']);lap=int(r['LapNumber']);start=absolute(r.get('LapStartDate'))
             event={'driver_number':n,'lap_number':lap,'date_start':start,'lap_duration':duration(r.get('LapTime')),
