@@ -1,5 +1,5 @@
 """Persistent, attributed news with a single local crawler worker."""
-import logging,os,threading,fcntl
+import logging,os,threading
 from datetime import timedelta
 from sqlalchemy import or_
 from config import DATA_DIR
@@ -9,6 +9,17 @@ from services.season_service import utcnow,iso,parse_time
 from services.news_rewriter import NewsRewriter
 
 log=logging.getLogger(__name__)
+# Non-blocking exclusive lock, released when the file closes. Raises BlockingIOError if held.
+if os.name=='nt':
+    import msvcrt
+    def _try_lock(handle):
+        handle.seek(0)
+        try:msvcrt.locking(handle.fileno(),msvcrt.LK_NBLCK,1)
+        except PermissionError as exc:raise BlockingIOError(*exc.args) from exc
+else:
+    import fcntl
+    def _try_lock(handle):fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
+
 class NewsService:
     def settings(self):
         with SessionLocal.begin() as s:
@@ -37,7 +48,7 @@ class NewsService:
         # An OS lock also protects against another Flask process or a simultaneous CLI refresh.
         DATA_DIR.mkdir(parents=True,exist_ok=True)
         with (DATA_DIR/'news-crawler.lock').open('a') as lock:
-            try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            try:_try_lock(lock)
             except BlockingIOError:return {'status':'ALREADY_RUNNING'}
             return self._crawl(provider,rewriter)
     def _crawl(self,provider,rewriter):
