@@ -21,5 +21,5 @@ class Circuit(Base):
             "location": self.location,
             "country": self.country,
             "lat": self.lat,
-            "lng": self.lng
+            "lng": self.lng,
         }

@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from services.circuit_service import CircuitService
+from services.catalog.circuit_service import CircuitService
 
 circuit_bp = Blueprint("circuit", __name__)
 

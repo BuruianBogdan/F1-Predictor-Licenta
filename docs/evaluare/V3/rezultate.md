@@ -1,6 +1,6 @@
 # Rezultate măsurate: V3
 
-Test cronologic pe sezoanele 2022–2025, 92 curse. Fișier generat de `scripts/evalueaza_versiune.py`.
+Test cronologic pe sezoanele 2022–2025, 92 curse. Fișier generat de `scripts/models/evaluate_version.py`.
 
 ## Înainte de weekend
 

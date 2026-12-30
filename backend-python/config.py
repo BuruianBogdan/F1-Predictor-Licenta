@@ -1,4 +1,5 @@
 """Configuration resolved once without network side effects; the app starts news scheduling explicitly."""
+
 import os
 from pathlib import Path
 from datetime import datetime, timezone
@@ -10,12 +11,18 @@ load_dotenv(BACKEND_DIR / '.env')
 DATA_DIR = Path(os.getenv('F1_DATA_DIR', str(BACKEND_DIR / 'data'))).resolve()
 DB_PATH = BASE_DIR / 'database' / 'f1.db'
 DATABASE_URL = os.getenv('DATABASE_URL', f'sqlite:///{DB_PATH}')
+
+
 def flag(name, default='false'):
     return os.getenv(name, default).lower() in ('1', 'true', 'yes')
+
+
 DEBUG = flag('FLASK_DEBUG')
 HOST = os.getenv('FLASK_HOST', '127.0.0.1')
 PORT = int(os.getenv('FLASK_PORT', '5000'))
-JOLPICA_BASE_URL = os.getenv('JOLPICA_BASE_URL', os.getenv('ERGAST_BASE_URL', 'https://api.jolpi.ca/ergast/f1')).rstrip('/')
+JOLPICA_BASE_URL = os.getenv('JOLPICA_BASE_URL', os.getenv('ERGAST_BASE_URL', 'https://api.jolpi.ca/ergast/f1')).rstrip(
+    '/'
+)
 HTTP_TIMEOUT = int(os.getenv('HTTP_TIMEOUT_SECONDS', '25'))
 FASTF1_CACHE_DIR = Path(os.getenv('FASTF1_CACHE_DIR', str(DATA_DIR / 'cache/fastf1')))
 MODEL_DIR = DATA_DIR / 'models'

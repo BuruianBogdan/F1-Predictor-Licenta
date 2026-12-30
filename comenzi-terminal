@@ -1,13 +1,26 @@
-# F1 Predictor — din rădăcina proiectului; vezi docs/RUNBOOK.md
-# Terminal 1:
-backend-python/.venv/bin/python backend-python/app.py
-# Terminal 2:
-mvn -f frontend-java/frontend-java/pom.xml spring-boot:run
-# Sincronizare / verificare:
-backend-python/.venv/bin/python scripts/sync_f1_data.py --current
-backend-python/.venv/bin/python scripts/data_quality_report.py
+# F1 Predictor: comenzi PowerShell, din rădăcina proiectului. Detalii: docs/ghiduri/rulare.md
+
+# Terminalul 1, backend:
+backend-python\.venv\Scripts\python.exe backend-python\app.py
+
+# Terminalul 2, interfață (apoi deschide http://127.0.0.1:8090):
+cd frontend-java
+.\mvnw.cmd spring-boot:run
+
+# Sincronizare și verificarea datelor:
+backend-python\.venv\Scripts\python.exe scripts\data\sync_f1_data.py --current
+backend-python\.venv\Scripts\python.exe scripts\data\data_quality_report.py
+
 # Antrenare până la ultimul an încheiat:
-backend-python/.venv/bin/python scripts/train_models.py --mode PRE_WEEKEND
+backend-python\.venv\Scripts\python.exe scripts\models\train_models.py --mode PRE_WEEKEND
+backend-python\.venv\Scripts\python.exe scripts\models\train_models.py --mode POST_QUALIFYING
+
+# Măsurarea unei versiuni noi:
+backend-python\.venv\Scripts\python.exe scripts\models\evaluate_version.py --nume V4a --fata-de V3
+
 # Teste:
-backend-python/.venv/bin/python -m pytest backend-python/tests -q
-mvn -f frontend-java/frontend-java/pom.xml test package
+backend-python\.venv\Scripts\python.exe -m pytest backend-python\tests -q
+frontend-java\mvnw.cmd -f frontend-java\pom.xml test
+
+# Aranjarea codului Python:
+backend-python\.venv\Scripts\python.exe -m black --config backend-python\pyproject.toml backend-python scripts

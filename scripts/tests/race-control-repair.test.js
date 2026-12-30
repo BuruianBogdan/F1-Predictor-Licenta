@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const engine=require('../../frontend-java/frontend-java/src/main/resources/static/js/race-control-engine.js');
-const nav=require('../../frontend-java/frontend-java/src/main/resources/static/js/race-control-replays.js');
+const engine=require('../../frontend-java/src/main/resources/static/js/race-control-engine.js');
+const nav=require('../../frontend-java/src/main/resources/static/js/race-control-replays.js');
 test('canonical telemetry preserves zeros and rejects raw invalid pedals and gear',()=>{assert.deepEqual(engine.telemetryPoint([100,0,0,104,104,0,0]),[100,0,0,null,null,0,0]);assert.equal(engine.telemetryPoint([100,200,9,100,100,12,10000])[2],null);});
 test('telemetry cursor never reads future sample and survives backwards seek',()=>{const p=[[100,0,0,0,0,0,0],[102,200,5,100,100,12,12000]];assert.equal(engine.sampleTelemetry(p,99).sample,null);assert.equal(engine.sampleTelemetry(p,101).sample[1],0);assert.equal(engine.sampleTelemetry(p,102).sample[1],200);assert.equal(engine.sampleTelemetry(p,100).sample[6],0);assert.equal(engine.sampleTelemetry(p,120).state,'STALE');});
 test('large measured position gaps are held briefly then explicitly unavailable',()=>{const p=[[100,10,10],[130,200,200]];assert.equal(engine.samplePosition(p,105).x,10);assert(engine.samplePosition(p,105).stale);assert(engine.samplePosition(p,111).unavailable);});

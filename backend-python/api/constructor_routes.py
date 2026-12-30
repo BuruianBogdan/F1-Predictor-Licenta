@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from services.constructor_service import ConstructorService
+from services.catalog.constructor_service import ConstructorService
 
 constructor_bp = Blueprint("constructor", __name__)
 

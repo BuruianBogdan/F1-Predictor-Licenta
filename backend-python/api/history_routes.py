@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify
-from services.history_service import HistoryService
+from services.predictions.history_service import HistoryService
 
 history_bp = Blueprint("history", __name__)
 service = HistoryService()

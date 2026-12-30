@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from services.import_service import ImportService
+from services.sync.import_service import ImportService
 
 import_bp = Blueprint("import_data", __name__)
 

@@ -1,5 +1,5 @@
 from flask import Blueprint, Response
-from services.export_service import ExportService
+from services.sync.export_service import ExportService
 
 export_bp = Blueprint("export", __name__)
 service = ExportService()
@@ -31,8 +31,12 @@ def export_report():
         headers={"Content-Disposition": 'attachment; filename="report.txt"'},
     )
 
+
 @export_bp.get('/export/history.csv')
-def export_history():return _csv(service.history_csv(),'prediction-history.csv')
+def export_history():
+    return _csv(service.history_csv(), 'prediction-history.csv')
+
 
 @export_bp.get('/export/metrics.csv')
-def export_metrics():return _csv(service.metrics_csv(),'model-metrics.csv')
+def export_metrics():
+    return _csv(service.metrics_csv(), 'model-metrics.csv')
