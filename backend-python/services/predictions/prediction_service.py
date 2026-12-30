@@ -45,6 +45,8 @@ class PredictionService:
         return available
 
     def predict_race(self, race_id, mode='PRE_WEEKEND', persist=True, scenario=None, feature_service=None, as_of=None):
+        if mode.upper() == 'POST_GRID':
+            raise ValueError('Starting-grid predictions are only available for model evaluation')
         if mode.upper() == 'LIVE':
             if scenario:
                 raise ValueError('Use a baseline mode for hypothetical scenarios')

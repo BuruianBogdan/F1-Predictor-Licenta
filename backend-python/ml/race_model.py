@@ -9,7 +9,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import HistGradientBoostingClassifier, VotingClassifier
 from sklearn.neural_network import MLPClassifier
-from ml.feature_engineering import FEATURES
+from ml.feature_engineering import FEATURES, GRID_FEATURES
 from config import MODEL_DIR
 from services.catalog.season_service import parse_time
 
@@ -67,14 +67,16 @@ class RaceMLModel:
         self.models = {}
         self.calibrators = {}
         self.metadata = {}
+        self.features = FEATURES
 
     def fit(self, fit, calibration):
+        self.features = FEATURES + [name for name in GRID_FEATURES if name in fit]
         for label in ('winner', 'podium', 'points_finish'):
             if fit[label].nunique() < 2 or calibration[label].nunique() < 2:
                 raise ValueError('Both classes required for temporal fitting/calibration')
             model = create_classifier(self.algorithm, self.seed)
-            model.fit(fit[FEATURES].to_numpy(), fit[label].to_numpy())
-            raw = np.clip(model.predict_proba(calibration[FEATURES].to_numpy())[:, 1], 1e-6, 1 - 1e-6)
+            model.fit(fit[self.features].to_numpy(), fit[label].to_numpy())
+            raw = np.clip(model.predict_proba(calibration[self.features].to_numpy())[:, 1], 1e-6, 1 - 1e-6)
             calibrator = LogisticRegression(C=10, max_iter=1000).fit(
                 np.log(raw / (1 - raw)).reshape(-1, 1), calibration[label].to_numpy()
             )
@@ -95,7 +97,9 @@ class RaceMLModel:
         return probabilities
 
     def predict(self, rows):
-        return self.predict_matrix(np.array([[r['features'][f] for f in FEATURES] for r in rows], dtype=float))
+        # Modelele salvate înainte de V4a nu au lista proprie de informații.
+        features = getattr(self, 'features', FEATURES)
+        return self.predict_matrix(np.array([[r['features'][f] for f in features] for r in rows], dtype=float))
 
 
 @lru_cache(maxsize=16)

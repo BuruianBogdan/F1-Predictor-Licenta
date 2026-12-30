@@ -18,6 +18,22 @@ Exemplu: pentru cursele din 2024, modelul învață din 2014–2022, își regle
 
 Sezonul 2026 rămâne neatins pentru verificarea finală. Dacă l-am consulta la fiecare pas, am ajunge să alegem modelul care se potrivește întâmplător cu el.
 
+## Ce fișiere aparțin fiecărei versiuni
+
+Căile sunt cele de după reorganizare. Fiecare folder `docs/evaluare/V…` conține același set de rezultate:
+
+- `rezultate.md`: tabelele, pe înțelesul cititorului;
+- `metrici.json`: aceleași cifre, pentru programe;
+- `curse.csv`: rezultatul fiecărei curse și al fiecărui model.
+
+| Versiune | Fișiere create | Fișiere modificate |
+|---|---|---|
+| V1 | `docs/evaluare/V1/` (cele 3 rezultate)<br>`docs/evaluare/raport-versiuni.md`<br>`scripts/models/evaluate_version.py` | `README.md`<br>`backend-python/services/news/news_service.py` (pornirea pe Windows) |
+| V2 | `docs/evaluare/V2/` (cele 3 rezultate) | `backend-python/ml/feature_engineering.py`<br>`backend-python/data_sources/timing/source_catalog.py`<br>`backend-python/tests/predictions/test_feature_engineering.py` |
+| V3 | `docs/evaluare/V3/` (cele 3 rezultate și `stabilitate.csv`)<br>`scripts/models/check_stability.py` | `backend-python/ml/race_model.py`<br>`scripts/models/evaluate_version.py`<br>`backend-python/requirements-dev.txt`<br>`backend-python/tests/predictions/test_feature_engineering.py` |
+| Reorganizare | `docs/README.md`<br>`backend-python/pyproject.toml`<br>câte un `_bootstrap.py` în folderele din `scripts` | aproape toate fișierele au fost mutate sau aranjate, fără schimbări de rezultate |
+| V4a | `docs/evaluare/V4a/` (cele 3 rezultate) | `backend-python/ml/feature_engineering.py`<br>`backend-python/ml/race_model.py`<br>`backend-python/ml/baseline.py`<br>`backend-python/ml/training.py`<br>`backend-python/services/predictions/prediction_service.py`<br>`scripts/models/evaluate_version.py`<br>`backend-python/tests/predictions/test_prediction_no_leakage.py` |
+
 ## V1: varianta de pornire
 
 **Data:** 30 decembrie 2026. **Schimbări la model:** niciuna. Este reperul cu care comparăm tot ce urmează.
@@ -195,11 +211,53 @@ Detalii: [V3/rezultate.md](V3/rezultate.md) și [V3/stabilitate.csv](V3/stabilit
 
 **Verificare:** codul vechi și cel nou au dat rezultate identice la toate cele 5 modele, pe toate cele 92 de curse. Cele 47 de răspunsuri API verificate au rămas la fel, în afara orei și a identificatorilor generați aleator. Cifrele V1–V3 rămân valabile.
 
+## V4a: grila oficială de start
+
+**Data:** 30 decembrie 2026. **Schimbarea:** un al treilea moment al predicției, „după publicarea grilei”. Modelul primește în plus:
+
+- locul real de start;
+- câte locuri a pierdut pilotul față de calificări;
+- dacă pornește de la boxe.
+
+Celelalte două momente nu primesc grila și dau rezultate identice cu V3.
+
+### Rezultate: după calificări → după publicarea grilei
+
+| Ce măsurăm | Regresie logistică (în aplicație) | Gradient boosting | XGBoost | Rețea neuronală |
+|---|---:|---:|---:|---:|
+| Câștigător ghicit | 52,2% → 51,1% (48 → 47) | 56,5% → 57,6% (52 → 53) | 57,6% → 57,6% (53 → 53) | 53,3% → 53,3% (49 → 49) |
+| Câștigător în primii 3 | 84,8% → 83,7% | 88,0% → 88,0% | 92,4% → 90,2% | 82,6% → 84,8% |
+| Podium ghicit | 66,3% → 66,3% | 62,3% → **65,6%** | 65,2% → 65,9% | 62,3% → 64,9% |
+| Top 10 ghicit | 79,2% → 79,1% | 77,6% → 78,3% | 78,0% → 78,7% | 79,7% → 79,2% |
+| Eroare de poziție | 3,25 → 3,24 locuri | 3,58 → **3,49 locuri** | 3,51 → 3,48 locuri | 3,28 → 3,26 locuri |
+
+În paranteză este numărul de curse din 92.
+
+### Ce înseamnă
+
+- **Grila nu ajută la ghicirea câștigătorului.** Diferențele sunt de cel mult o cursă din 92.
+- **Ordinea piloților se îmbunătățește foarte puțin.** Eroarea de poziție scade la toate modelele, dar efectul este clar doar la gradient boosting, care ghicește mai bine și podiumul.
+- **Nici în cele 33 de curse cu penalizări mari nu apare un avantaj clar.** Sunt prea puține curse pentru o concluzie sigură.
+- **O explicație posibilă:** calificările spun deja cât de rapid este pilotul, iar cei rapizi recuperează adesea locurile pierdute.
+- La rețeaua neuronală, avantajul la podium este la limită. S-au făcut 25 de comparații pentru toate cursele și încă 25 pentru cursele cu penalizări, fără corecție.
+
+**Decizie: grila rămâne doar în evaluare.** Nu o activăm în aplicație, fiindcă modelul folosit acolo nu câștigă nimic clar. O păstrăm ca informație disponibilă pentru modelul de ranking.
+
+### Limitări
+
+- Sursa istorică oferă grila finală. Ea poate include schimbări făcute cu puțin timp înainte de start.
+- „Grila 0” înseamnă de obicei start de la boxe. Din cele 52 de cazuri până în 2025, 3 sunt piloți retrași înainte de cursă.
+
+### Verificare
+
+Un test automat schimbă poziția finală, punctele și statutul cursei prezise și confirmă că informațiile modelului rămân aceleași. Testele backend: 262 trecute, 1 sărit.
+
+Detalii: [V4a/rezultate.md](V4a/rezultate.md).
+
 ## Pașii următori
 
 | Versiune | Schimbare | Întrebarea |
 |---|---|---|
-| V4a | Grila oficială de start | Ajută să știm penalizările? |
 | V4b | Ritmul și tururile din antrenamente, prin FastF1 | Ajută viteza din weekendul curent? |
 | V4c | Prognoza meteo | Ajută riscul de ploaie? |
 | V5 | Model de ranking | Ordonează mai bine toți piloții? |

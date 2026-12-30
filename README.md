@@ -100,7 +100,7 @@ Rezultatele se salvează în `docs/evaluare/<versiune>`. Raportul pe înțelesul
 
 ## Metoda și evitarea scurgerii de informații
 
-Fiecare predicție are un moment-limită: modelul primește numai date disponibile înaintea lui. Varianta „înainte de weekend” se oprește înaintea primei sesiuni, iar varianta „după calificări” adaugă doar rezultatul calificărilor. Poziția finală, punctele, statutul și grila cursei prezise nu sunt folosite niciodată. Testele automate modifică rezultatele viitoare și verifică faptul că predicția rămâne aceeași.
+Fiecare predicție are un moment-limită: modelul primește numai date disponibile înaintea lui. Varianta „înainte de weekend” se oprește înaintea primei sesiuni, iar varianta „după calificări” adaugă doar rezultatul calificărilor. Poziția finală, punctele și statutul cursei prezise nu sunt folosite niciodată. Grila de start este folosită doar în evaluarea experimentală „după publicarea grilei”. Testele automate modifică rezultatele viitoare și verifică faptul că predicția rămâne aceeași.
 
 Clasificatori separați estimează șansa de victorie, podium și top 10. Probabilitățile sunt calibrate pe un sezon ulterior antrenării, iar șansele de victorie sunt aduse la un total de 100% pe cursă. Ordinea finală folosește șansa de victorie, de aceea ordonarea la mijlocul clasamentului este o limitare cunoscută.
 

@@ -7,6 +7,13 @@ from scipy.special import softmax
 class HeuristicBaselineModel:
     version = 'heuristic-baseline-v2'
 
+    @staticmethod
+    def _start_term(x):
+        # După publicarea grilei contează locul real de start, nu cel din calificări.
+        if 'grid_places_lost' in x and x['grid_known']:
+            return -(x['grid_position'] - 10) * 0.10
+        return -(x['qualifying_position'] - 10) * 0.10 if x['qualifying_known'] else 0
+
     def predict(self, rows):
         f = [r['features'] for r in rows]
         scores = np.array(
@@ -18,7 +25,7 @@ class HeuristicBaselineModel:
                 )
                 / 2
                 + x['finish_rate_last_10'] * 0.3
-                + (-(x['qualifying_position'] - 10) * 0.10 if x['qualifying_known'] else 0)
+                + self._start_term(x)
                 for x in f
             ]
         )

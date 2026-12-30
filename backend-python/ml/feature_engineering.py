@@ -49,6 +49,8 @@ FEATURES = [
     'regulation_era',
     'circuit_dnf_rate',
 ]
+# Folosite numai după publicarea grilei; celelalte momente își păstrează lista de mai sus.
+GRID_FEATURES = ['grid_places_lost', 'pit_lane_start']
 
 
 def is_finished(status):
@@ -71,6 +73,22 @@ def trend(values):
 
 class QualifyingUnavailableError(ValueError):
     code = 'QUALIFYING_UNAVAILABLE'
+
+
+class GridUnavailableError(ValueError):
+    code = 'GRID_UNAVAILABLE'
+
+
+def grid_features(grid, qualifying_position, field_size):
+    """Sursa notează cu 0 startul de la boxe; îl tratăm ca ultimul loc, marcat separat."""
+    from_pit_lane = grid == 0
+    position = field_size if from_pit_lane else grid
+    return {
+        'grid_position': position,
+        'grid_known': 1,
+        'grid_places_lost': position - qualifying_position if qualifying_position else 0,
+        'pit_lane_start': int(from_pit_lane),
+    }
 
 
 def prediction_cutoff(race, mode, now=None):
@@ -97,7 +115,7 @@ class FeatureEngineeringService:
 
     def build(self, race_id, mode='PRE_WEEKEND', as_of=None):
         mode = mode.upper()
-        if mode not in ('PRE_WEEKEND', 'POST_PRACTICE', 'POST_QUALIFYING'):
+        if mode not in ('PRE_WEEKEND', 'POST_PRACTICE', 'POST_QUALIFYING', 'POST_GRID'):
             raise ValueError('Unknown prediction mode')
         race = self.races.get(race_id)
         if not race or not race.date:
@@ -146,13 +164,19 @@ class FeatureEngineeringService:
 
         qualifying = (
             {q.driver_id: q for q in self.qualifying if q.race_id == race_id and parse_time(q.available_at) < cutoff}
-            if mode == 'POST_QUALIFYING'
+            if mode in ('POST_QUALIFYING', 'POST_GRID')
             else {}
         )
-        if mode == 'POST_QUALIFYING' and not qualifying:
+        if mode in ('POST_QUALIFYING', 'POST_GRID') and not qualifying:
             raise QualifyingUnavailableError(
                 'Qualifying results are not available for this prediction yet. Use Pre-weekend, or synchronize after qualifying.'
             )
+        grid = {}
+        if mode == 'POST_GRID':
+            # Se citește doar locul de start; poziția, punctele și statutul cursei țintă rămân nefolosite.
+            grid = {r.driver_id: r.grid for r in self.results if r.race_id == race_id and r.grid is not None}
+            if not grid:
+                raise GridUnavailableError('The starting grid is not available for this race yet.')
         circuit_results = [r for r in historical if self.races[r.race_id].circuit_id == race.circuit_id]
         output = []
         for entry in sorted(field, key=lambda e: e.driver_id):
@@ -190,7 +214,7 @@ class FeatureEngineeringService:
                 'constructor_momentum': mean([r.points or 0 for r in t3]) - mean([r.points or 0 for r in t5]),
                 'qualifying_position': qualifying[d.driver_id].position if d.driver_id in qualifying else 0,
                 'qualifying_known': int(d.driver_id in qualifying),
-                # Final starting grid from race results is deliberately never used.
+                # Grila rămâne necunoscută înainte de publicarea ei.
                 'grid_position': 0,
                 'grid_known': 0,
                 'round_number': race.round,
@@ -200,6 +224,10 @@ class FeatureEngineeringService:
             for window in (3, 5, 10):
                 f[f'avg_finish_last_{window}'] = mean([safe_position(r.position) for r in history[-window:]], 12)
                 f[f'points_last_{window}'] = sum(r.points or 0 for r in history[-window:])
+            if mode == 'POST_GRID':
+                f |= {name: 0 for name in GRID_FEATURES}
+                if d.driver_id in grid:
+                    f |= grid_features(grid[d.driver_id], f['qualifying_position'], len(field))
             output.append(
                 {
                     'driver_id': d.driver_id,
@@ -219,7 +247,7 @@ class FeatureEngineeringService:
             'roster_source': roster_source,
             'rows': output,
             'practice_features_available': False,
-            'grid_available': False,
+            'grid_available': bool(grid),
         }
 
     def dataset(self, mode='PRE_WEEKEND'):
