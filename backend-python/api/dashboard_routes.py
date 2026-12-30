@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify
-from services.dashboard_service import DashboardService
+from services.catalog.dashboard_service import DashboardService
 
 dashboard_bp = Blueprint("dashboard", __name__)
 service = DashboardService()

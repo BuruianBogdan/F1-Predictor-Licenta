@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const api=require('../../frontend-java/frontend-java/src/main/resources/static/js/race-control-outcomes.js');
+const api=require('../../frontend-java/src/main/resources/static/js/race-control-outcomes.js');
 test('missing probability is not zero; fraction formatting',()=>{assert.equal(api.percent(null),'—');assert.equal(api.percent(0),'0.0%');assert.equal(api.percent(.125),'12.5%');assert.equal(api.percent(2),'—');});
 test('descending probabilities, ascending positions and null-last',()=>{const rows=[{position:2,win_probability:null},{position:3,win_probability:.5},{position:1,win_probability:.2}];assert.deepEqual(api.sort(rows,'win_probability').map(r=>r.position),[3,1,2]);assert.deepEqual(api.sort(rows,'position').map(r=>r.position),[1,2,3]);});
 test('historical replay and stale never labelled live',()=>{assert.equal(api.context({mode:'REPLAY',status:'ESTIMATE'}),'HISTORICAL REPLAY');assert.equal(api.context({mode:'LIVE',status:'STALE_INPUTS'}),'STALE');assert.equal(api.context({mode:'LIVE',status:'COMPUTING'}),'COMPUTING');assert.equal(api.context({mode:'LIVE',status:'INSUFFICIENT_DATA'}),'UNAVAILABLE');});

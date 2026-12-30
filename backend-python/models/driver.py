@@ -23,5 +23,5 @@ class Driver(Base):
             "forename": self.forename,
             "surname": self.surname,
             "dob": self.dob.isoformat() if self.dob else None,
-            "nationality": self.nationality
+            "nationality": self.nationality,
         }

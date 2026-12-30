@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from services.result_service import ResultService
+from services.catalog.result_service import ResultService
 
 result_bp = Blueprint("result", __name__)
 

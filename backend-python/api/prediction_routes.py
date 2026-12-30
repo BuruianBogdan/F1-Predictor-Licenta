@@ -1,13 +1,14 @@
 from flask import Blueprint, jsonify, request
-from services.prediction_service import PredictionService
+from services.predictions.prediction_service import PredictionService
 
 prediction_bp = Blueprint("prediction", __name__)
 
 service = PredictionService()
 
+
 @prediction_bp.get('/predict/availability')
 def prediction_availability():
-    return jsonify(service.available_modes(request.args.get('season',type=int)))
+    return jsonify(service.available_modes(request.args.get('season', type=int)))
 
 
 @prediction_bp.route("/predict/champion", methods=["GET"])
@@ -31,7 +32,9 @@ def predict_race_summary(race_id):
 def predict_race_with_market(race_id):
     data = request.get_json() or {}
     odds = data.get("odds", [])
-    return jsonify(service.predict_race_with_market(race_id, odds, data.get("mode", "PRE_WEEKEND"), data.get("captured_at")))
+    return jsonify(
+        service.predict_race_with_market(race_id, odds, data.get("mode", "PRE_WEEKEND"), data.get("captured_at"))
+    )
 
 
 @prediction_bp.route("/predict/explain", methods=["GET"])

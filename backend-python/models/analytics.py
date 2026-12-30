@@ -1,6 +1,8 @@
 """Entities with a concrete synchronization, inference or audit consumer."""
+
 from sqlalchemy import Column, Integer, String, Float, ForeignKey, UniqueConstraint, JSON
 from database.db import Base
+
 
 class RaceEntry(Base):
     __tablename__ = 'race_entries'
@@ -10,6 +12,7 @@ class RaceEntry(Base):
     constructor_id = Column(Integer, ForeignKey('constructors.constructor_id'), nullable=False)
     source = Column(String, nullable=False)
     __table_args__ = (UniqueConstraint('race_id', 'driver_id'),)
+
 
 class QualifyingResult(Base):
     __tablename__ = 'qualifying_results'
@@ -24,6 +27,7 @@ class QualifyingResult(Base):
     source = Column(String, default='jolpica')
     __table_args__ = (UniqueConstraint('race_id', 'driver_id'),)
 
+
 class SprintResult(Base):
     __tablename__ = 'sprint_results'
     id = Column(Integer, primary_key=True)
@@ -35,6 +39,7 @@ class SprintResult(Base):
     available_at = Column(String, nullable=False)
     __table_args__ = (UniqueConstraint('race_id', 'driver_id'),)
 
+
 class StandingSnapshot(Base):
     __tablename__ = 'standing_snapshots'
     id = Column(Integer, primary_key=True)
@@ -45,6 +50,7 @@ class StandingSnapshot(Base):
     updated_at = Column(String, nullable=False)
     __table_args__ = (UniqueConstraint('season', 'kind'),)
 
+
 class DataSyncRun(Base):
     __tablename__ = 'data_sync_runs'
     id = Column(Integer, primary_key=True)
@@ -53,6 +59,7 @@ class DataSyncRun(Base):
     completed_at = Column(String)
     status = Column(String, nullable=False)
     summary = Column(JSON)
+
 
 class PredictionRun(Base):
     __tablename__ = 'prediction_runs'
@@ -71,6 +78,7 @@ class PredictionRun(Base):
     meta = Column(JSON)
     accuracy = Column(JSON)
 
+
 class OddsSnapshot(Base):
     __tablename__ = 'odds_snapshots'
     id = Column(Integer, primary_key=True)
@@ -80,6 +88,7 @@ class OddsSnapshot(Base):
     source_url = Column(String)
     data = Column(JSON, nullable=False)
 
+
 class DriverMedia(Base):
     __tablename__ = 'driver_media'
     driver_id = Column(Integer, ForeignKey('drivers.driver_id'), primary_key=True)
@@ -87,6 +96,7 @@ class DriverMedia(Base):
     team_color = Column(String)
     source = Column(String)
     updated_at = Column(String)
+
 
 class SessionData(Base):
     __tablename__ = 'session_data'
@@ -98,12 +108,14 @@ class SessionData(Base):
     updated_at = Column(String)
     __table_args__ = (UniqueConstraint('race_id', 'session'),)
 
+
 class ModelMetrics(Base):
     __tablename__ = 'model_metrics'
     id = Column(Integer, primary_key=True)
     model_version = Column(String, nullable=False)
     created_at = Column(String, nullable=False)
     data = Column(JSON, nullable=False)
+
 
 class ExplanationCache(Base):
     __tablename__ = 'explanation_cache'

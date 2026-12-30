@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request
-from services.scenario_service import ScenarioService
+from services.predictions.scenario_service import ScenarioService
 
 scenario_bp = Blueprint("scenarios", __name__)
 service = ScenarioService()

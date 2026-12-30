@@ -1,0 +1,110 @@
+{
+  "versiune": "V1",
+  "masurat_la": "2026-12-30T11:38:04+00:00",
+  "sezoane": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "informatii_folosite": [
+    "races_started_before_target",
+    "season_points_before_target",
+    "championship_position_before_target",
+    "avg_finish_last_3",
+    "avg_finish_last_5",
+    "avg_finish_last_10",
+    "points_last_3",
+    "points_last_5",
+    "points_last_10",
+    "podiums_last_5",
+    "wins_last_10",
+    "finish_rate_last_10",
+    "dnf_rate_last_10",
+    "position_trend",
+    "points_trend",
+    "driver_circuit_avg_finish",
+    "driver_circuit_previous_results",
+    "constructor_points_before_target",
+    "constructor_championship_position",
+    "constructor_avg_finish_last_3",
+    "constructor_avg_finish_last_5",
+    "constructor_points_last_5",
+    "constructor_podium_rate",
+    "constructor_dnf_rate",
+    "constructor_momentum",
+    "qualifying_position",
+    "qualifying_known",
+    "grid_position",
+    "grid_known",
+    "round_number",
+    "regulation_era",
+    "circuit_dnf_rate"
+  ],
+  "amprenta_rezultate": {
+    "PRE_WEEKEND": "031d9555d89371409793379d339da11feedba27a057e469da6d4c4925f5b8e73",
+    "POST_QUALIFYING": "031d9555d89371409793379d339da11feedba27a057e469da6d4c4925f5b8e73"
+  },
+  "medii": {
+    "POST_QUALIFYING": {
+      "baseline": {
+        "castigator": 0.532608695652174,
+        "castigator_top3": 0.8152173913043478,
+        "podium": 0.605072463768116,
+        "top10": 0.7695652173913045,
+        "pozitie_exacta": 0.13378146453089243,
+        "eroare_pozitie": 3.5506292906178483,
+        "penalizare_probabilitate": 1.440449079875499
+      },
+      "hist_gradient_boosting": {
+        "castigator": 0.5760869565217391,
+        "castigator_top3": 0.8804347826086957,
+        "podium": 0.6231884057971014,
+        "top10": 0.7695652173913045,
+        "pozitie_exacta": 0.13215102974828374,
+        "eroare_pozitie": 3.6139588100686493,
+        "penalizare_probabilitate": 1.3880345039820425
+      },
+      "logistic": {
+        "castigator": 0.532608695652174,
+        "castigator_top3": 0.8586956521739131,
+        "podium": 0.6594202898550724,
+        "top10": 0.7869565217391303,
+        "pozitie_exacta": 0.13812929061784898,
+        "eroare_pozitie": 3.2727116704805486,
+        "penalizare_probabilitate": 1.3121521406804795
+      }
+    },
+    "PRE_WEEKEND": {
+      "baseline": {
+        "castigator": 0.45652173913043476,
+        "castigator_top3": 0.7282608695652174,
+        "podium": 0.532608695652174,
+        "top10": 0.7423913043478261,
+        "pozitie_exacta": 0.11636155606407321,
+        "eroare_pozitie": 3.8935926773455374,
+        "penalizare_probabilitate": 1.6859359189951595
+      },
+      "hist_gradient_boosting": {
+        "castigator": 0.532608695652174,
+        "castigator_top3": 0.7391304347826086,
+        "podium": 0.5579710144927538,
+        "top10": 0.7391304347826085,
+        "pozitie_exacta": 0.1311784897025172,
+        "eroare_pozitie": 4.023226544622426,
+        "penalizare_probabilitate": 1.8625879285664275
+      },
+      "logistic": {
+        "castigator": 0.5,
+        "castigator_top3": 0.7934782608695652,
+        "podium": 0.572463768115942,
+        "top10": 0.751086956521739,
+        "pozitie_exacta": 0.11907894736842106,
+        "eroare_pozitie": 3.8996567505720834,
+        "penalizare_probabilitate": 1.648493067939991
+      }
+    }
+  },
+  "fata_de": null,
+  "comparatie": null
+}

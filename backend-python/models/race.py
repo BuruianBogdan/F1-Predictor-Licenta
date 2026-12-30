@@ -1,6 +1,7 @@
 from sqlalchemy import Column, Integer, String, Date, ForeignKey, UniqueConstraint
 from database.db import Base
 
+
 class Race(Base):
     __tablename__ = 'races'
     race_id = Column(Integer, primary_key=True, autoincrement=True)
@@ -20,4 +21,7 @@ class Race(Base):
     __table_args__ = (UniqueConstraint('season_year', 'round'),)
 
     def to_dict(self):
-        return {c.name: (str(getattr(self,c.name)) if c.name == 'date' and self.date else getattr(self,c.name)) for c in self.__table__.columns}
+        return {
+            c.name: (str(getattr(self, c.name)) if c.name == 'date' and self.date else getattr(self, c.name))
+            for c in self.__table__.columns
+        }

@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const {Clock,samplePosition,horizon,layoutLabels}=require('../../frontend-java/frontend-java/src/main/resources/static/js/race-control-engine.js');
+const {Clock,samplePosition,horizon,layoutLabels}=require('../../frontend-java/src/main/resources/static/js/race-control-engine.js');
 test('playback continues across repeated timing updates and speed changes preserve clock',()=>{let now=0;const c=new Clock(()=>now);c.configure(100,1000,100);c.play();now=2200;assert.equal(c.value(),102.2);c.setSpeed(10);now+=2000;assert.equal(c.value(),122.2);c.pause();now+=9000;assert.equal(c.value(),122.2);c.play();now+=2000;assert.equal(c.value(),142.2);});
 test('seek while playing changes position without pausing and final bound remains respected',()=>{let t=0;const c=new Clock(()=>t);c.configure(0,400,0);c.play();t=1000;c.seek(200);t+=2000;assert.equal(c.value(),202);t+=500000;assert.equal(c.value(),400);});
 test('live updates with variable delay do not rewind the map clock',()=>{let t=0;const c=new Clock(()=>t);c.configure(0,Infinity,100);c.syncLive(100);t=1800;c.syncLive(101.2);assert.equal(c.value(),101.8);});

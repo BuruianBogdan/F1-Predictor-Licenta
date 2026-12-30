@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from services.driver_service import DriverService
+from services.catalog.driver_service import DriverService
 
 driver_bp = Blueprint("driver", __name__)
 
@@ -10,6 +10,7 @@ service = DriverService()
 def get_drivers():
     drivers = service.get_drivers()
     return jsonify(drivers)
+
 
 @driver_bp.route("/drivers/<int:driver_id>", methods=["GET"])
 def get_driver(driver_id):
@@ -24,6 +25,7 @@ def create_driver():
     data = request.get_json()
     driver = service.create_driver(data)
     return jsonify(driver)
+
 
 @driver_bp.route("/drivers/<int:driver_id>", methods=["PUT"])
 def update_driver(driver_id):

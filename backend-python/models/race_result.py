@@ -1,6 +1,7 @@
 from sqlalchemy import Column, Integer, String, Float, ForeignKey, UniqueConstraint
 from database.db import Base
 
+
 class RaceResult(Base):
     __tablename__ = 'race_results'
     result_id = Column(Integer, primary_key=True, autoincrement=True)
@@ -18,4 +19,4 @@ class RaceResult(Base):
     __table_args__ = (UniqueConstraint('race_id', 'driver_id'),)
 
     def to_dict(self):
-        return {c.name: getattr(self,c.name) for c in self.__table__.columns}
+        return {c.name: getattr(self, c.name) for c in self.__table__.columns}

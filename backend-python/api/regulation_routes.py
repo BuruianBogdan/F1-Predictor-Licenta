@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request
-from services.regulation_service import RegulationService
+from services.catalog.regulation_service import RegulationService
 
 regulation_bp = Blueprint("regulations", __name__)
 service = RegulationService()
